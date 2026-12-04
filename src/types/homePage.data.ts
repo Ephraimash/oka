@@ -87,7 +87,7 @@ export const initialMeetings: Meeting[] = [
     host: "You",
     category: "Design System",
     participants: 4,
-    color: "#8B5CF6",
+    color: "#2563EB",
     link: "https://oka.io/room/design-v2-1100",
   },
   {
@@ -98,7 +98,7 @@ export const initialMeetings: Meeting[] = [
     host: "Marcus Lee",
     category: "1:1 Alignment",
     participants: 2,
-    color: "#10B981",
+    color: "#2563EB",
     link: "https://oka.io/room/1on1-marcus-215",
   },
   {
@@ -109,7 +109,7 @@ export const initialMeetings: Meeting[] = [
     host: "Priya Patel",
     category: "Growth & Sales",
     participants: 8,
-    color: "#F59E0B",
+    color: "#2563EB",
     link: "https://oka.io/room/growth-huddle-430",
   },
 ];
