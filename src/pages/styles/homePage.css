@@ -1719,7 +1719,7 @@ body {
   flex: 1;
   min-height: 0;
   display: flex;
-  padding: 0 10px;
+  padding: 10px 10px;
   flex-direction: column;
   gap: 12px;
   overflow-y: auto;
@@ -1811,7 +1811,7 @@ body {
   --sl: rgba(255, 255, 255, 0.9);
   --raised: 10px 10px 24px var(--sd), -10px -10px 24px var(--sl);
   --raised-sm: 5px 5px 12px var(--sd), -5px -5px 12px var(--sl);
-  --inset: inset 5px 5px 10px var(--sd), inset -5px -5px 10px var(--sl);
+  --inset: inset 3px 3px 8px var(--sd), inset -5px -5px 10px var(--sl);
 
   width: 100%;
   height: 100%;
@@ -1823,7 +1823,6 @@ body {
   background: var(--surface);
   border: 1px solid rgba(32, 54, 48, 0.08);
   border-radius: 20px;
-  box-shadow: var(--raised);
   color: var(--text);
   font-family: var(--ms-font, "Aptos", "Segoe UI", system-ui, sans-serif);
   transition:
@@ -4386,5 +4385,188 @@ html[data-appearance="dark"] .ms-contact__search input {
 
   .wk__notes-card textarea {
     min-height: 240px;
+  }
+}
+
+/* =============================================================
+   Insights bar chart  ·  wkc- prefix
+   Uses only --ms-* tokens, so the html[data-appearance="dark"] theme
+   works with no extra rules.
+   ============================================================= */
+
+.wkc {
+  --wkc-height: 220px;
+  --wkc-axis-w: 32px;
+  --wkc-gap: clamp(8px, 2vw, 24px);
+  --wkc-pad: clamp(4px, 1.5vw, 16px);
+
+  display: grid;
+  grid-template-columns: var(--wkc-axis-w) minmax(0, 1fr);
+  column-gap: 12px;
+  padding-top: 14px;
+}
+
+/* ---------- Y axis ---------- */
+
+.wkc__axis,
+.wkc__plot {
+  position: relative;
+  height: var(--wkc-height);
+}
+
+.wkc__tick {
+  position: absolute;
+  right: 0;
+  bottom: var(--at);
+  transform: translateY(50%);
+  color: var(--ms-text-subtle);
+  font-size: 0.7rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Gridlines + baseline ---------- */
+
+.wkc__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--at);
+  height: 0;
+  border-top: 1px dashed var(--ms-border);
+  pointer-events: none;
+}
+
+.wkc__line.is-base {
+  border-top: 1px solid var(--ms-border-strong);
+}
+
+/* ---------- Bars ---------- */
+
+.wkc__bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: var(--wkc-gap);
+  padding: 0 var(--wkc-pad);
+}
+
+.wkc__col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.wkc__bar {
+  display: block;
+  width: min(100%, 48px);
+  height: var(--h);
+  min-height: 4px;
+  border-radius: 8px 8px 0 0;
+  background: color-mix(in srgb, var(--ms-primary) 42%, var(--ms-surface));
+  transform-origin: bottom;
+  transition: background-color 0.16s ease;
+  animation: wkc-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.wkc__col:hover .wkc__bar {
+  background: color-mix(in srgb, var(--ms-primary) 70%, var(--ms-surface));
+}
+
+.wkc__value {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) + 6px);
+  transform: translateX(-50%);
+  color: var(--ms-text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  animation: wkc-fade 0.4s ease both;
+  animation-delay: calc(var(--i, 0) * 40ms + 280ms);
+}
+
+.wkc__col.is-peak .wkc__bar {
+  background: var(--ms-primary);
+}
+
+.wkc__col.is-peak:hover .wkc__bar {
+  background: var(--ms-primary-hover);
+}
+
+.wkc__col.is-peak .wkc__value {
+  color: var(--ms-primary-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.wkc__col.is-weekend .wkc__bar {
+  background: color-mix(in srgb, var(--ms-primary) 22%, var(--ms-surface));
+}
+
+.wkc__col.is-weekend:hover .wkc__bar {
+  background: color-mix(in srgb, var(--ms-primary) 45%, var(--ms-surface));
+}
+
+/* ---------- X axis ---------- */
+
+.wkc__days {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: var(--wkc-gap);
+  padding: 10px var(--wkc-pad) 0;
+  text-align: center;
+}
+
+.wkc__days small {
+  color: var(--ms-text-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.wkc__days small.is-peak {
+  color: var(--ms-text-main);
+  font-weight: 700;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes wkc-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes wkc-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wkc__bar,
+  .wkc__value {
+    animation: none;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .wkc {
+    --wkc-height: 180px;
+    --wkc-axis-w: 26px;
+    column-gap: 8px;
+  }
+
+  .wkc__col:not(.is-peak) .wkc__value {
+    display: none;
   }
 }
