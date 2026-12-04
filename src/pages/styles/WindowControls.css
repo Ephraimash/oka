@@ -1,0 +1,113 @@
+.ms-window-controls {
+  display: flex;
+  align-self: stretch;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.ms-window-control {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ms-text-main);
+  opacity: 0.8;
+  cursor: default;
+  transition:
+    background-color 0.1s ease,
+    opacity 0.1s ease;
+}
+
+.ms-window-control:hover {
+  background: var(--ms-surface-hover);
+  opacity: 1;
+}
+
+.ms-window-control:active {
+  background: var(--ms-surface-alt);
+  opacity: 1;
+}
+
+.ms-window-control--close:hover {
+  background: #c42b1c;
+  color: #ffffff;
+  opacity: 1;
+}
+
+.ms-window-control--close:active {
+  background: #b22a1d;
+  color: #ffffff;
+}
+
+.ms-window-control svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.ms-window-controls button:focus-visible {
+  outline: 2px solid var(--ms-primary);
+  outline-offset: -2px;
+}
+
+.ms-window-controls.is-mac {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.ms-window-controls.is-mac .ms-window-control {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  background: #ff5f57;
+  color: #54120f;
+  opacity: 1;
+}
+
+.ms-window-controls.is-mac .ms-window-control:nth-child(2) {
+  background: #febc2e;
+  color: #5b3b00;
+}
+
+.ms-window-controls.is-mac .ms-window-control:nth-child(3) {
+  background: #28c840;
+  color: #064b16;
+}
+
+.ms-window-controls.is-mac .ms-window-control svg {
+  width: 7px;
+  height: 7px;
+  opacity: 0;
+}
+
+.ms-window-controls.is-mac:hover .ms-window-control svg,
+.ms-window-controls.is-mac .ms-window-control:focus-visible svg {
+  opacity: 1;
+}
+
+.ms-window-controls.is-mac .ms-window-control--close:hover {
+  background: #ff5f57;
+}
+
+.ms-window-controls.is-mac .ms-window-control:focus-visible {
+  outline: 2px solid var(--ms-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-window-control {
+    transition: none;
+  }
+}
