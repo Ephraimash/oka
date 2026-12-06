@@ -32,20 +32,26 @@ export default function MeetingListView({
         const isUserHost = meeting.host === "You";
         const isCopied = copiedId === meeting.id;
         const startsAt = meeting.startsAt ? new Date(meeting.startsAt) : null;
-        const dateLabel =
-          startsAt && Number.isFinite(startsAt.getTime())
-            ? startsAt.toLocaleDateString([], {
-                month: "short",
-                day: "numeric",
-              })
-            : null;
-        const timeLabel =
-          startsAt && Number.isFinite(startsAt.getTime())
-            ? startsAt.toLocaleTimeString([], {
-                hour: "numeric",
-                minute: "2-digit",
-              })
-            : meeting.time;
+        const hasValidStart = startsAt && Number.isFinite(startsAt.getTime());
+
+        const dateLabel = hasValidStart
+          ? startsAt!.toLocaleDateString([], {
+              month: "short",
+              day: "numeric",
+            })
+          : null;
+        const timeLabel = hasValidStart
+          ? startsAt!.toLocaleTimeString([], {
+              hour: "numeric",
+              minute: "2-digit",
+            })
+          : meeting.time;
+
+        // Meeting hasn't started yet → disable join
+        const isNotStarted = hasValidStart
+          ? startsAt!.getTime() > Date.now()
+          : false;
+
         return (
           <div key={meeting.id} className="ms-meeting-item">
             <div
@@ -95,7 +101,14 @@ export default function MeetingListView({
                 className={`ms-btn ms-btn--sm ${
                   isUserHost ? "ms-btn--orange" : "ms-btn--primary"
                 }`}
+                style={{ cursor: "default" }}
                 onClick={() => onJoin(meeting.link)}
+                disabled={isNotStarted}
+                title={
+                  isNotStarted
+                    ? `Available at ${timeLabel}${dateLabel ? `, ${dateLabel}` : ""}`
+                    : undefined
+                }
               >
                 <Icon name="video" size={14} />
                 <span>{isUserHost ? "Start Call" : "Join Call"}</span>

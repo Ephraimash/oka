@@ -44,6 +44,7 @@
   --ms-warning: #99713b;
   --ms-warning-soft: #f4efe5;
   --ms-warning-text: #76572f;
+  --ms-warning-rgb: 153, 113, 59;
   --ms-meter-track: #c7d5cd;
   --ms-neutral-soft: var(--ms-surface-alt);
 
@@ -63,10 +64,10 @@ html {
   line-height: 1.45;
   text-rendering: optimizeLegibility;
   background: var(--ms-bg);
+  padding: 0;
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   background: var(--ms-bg);
   color: var(--ms-text-main);
@@ -598,11 +599,6 @@ body {
 }
 
 /* ===== homePage.layout.css ===== */
-/* ==========================================================================
-   homePage.tsx — Main Layout, Page Header, Cards & Columns
-   ========================================================================== */
-
-/* Main content area */
 .ms-main {
   flex: 1;
   max-width: 1360px;
@@ -611,7 +607,6 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   margin: 0 auto;
-  padding: 24px 24px 32px;
 }
 
 .ms-main--support {
@@ -822,12 +817,6 @@ body {
 }
 
 /* ===== HomeTab.css ===== */
-/* ==========================================================
-   Home tab. Scoped with the "hm" prefix so it can't clash
-   with the shared ms-* styles used elsewhere.
-   Uses your existing --ms-* variables, with fallbacks.
-   ========================================================== */
-
 .hm {
   --hm-accent: var(--ms-primary);
   --hm-accent-deep: var(--ms-primary-hover);
@@ -838,7 +827,7 @@ body {
   --hm-display: var(--ms-font-display);
 
   width: 100%;
-  min-height: 0;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -860,11 +849,10 @@ body {
   max-width: 1200px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
 /* ---------- Masthead: greeting + clock ---------- */
-
 .hm__eyebrow {
   margin: 0 0 8px;
 }
@@ -906,10 +894,10 @@ body {
 }
 
 /* ---------- Body: two columns ---------- */
-
 .hm__body {
   display: grid;
   grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  height: 460px;
   gap: 24px;
   align-items: start;
 }
@@ -920,11 +908,10 @@ body {
 }
 
 /* ---------- Left: the one big action + quiet rows ---------- */
-
 .hm__start {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  transform: translateY(20%);
 }
 
 .hm__slab {
@@ -1070,11 +1057,10 @@ body {
 }
 
 /* ---------- Right: up next ---------- */
-
 .hm__next {
   padding-left: 40px;
   border-left: 1px solid var(--hm-line);
-  min-height: 320px;
+  min-height: 100%;
 }
 
 .hm__next-head {
@@ -1115,7 +1101,7 @@ body {
 }
 
 .hm__list {
-  max-height: 340px;
+  max-height: 100%;
   overflow-y: auto;
   padding: 0 10px;
   container-type: inline-size;
@@ -1181,13 +1167,10 @@ body {
 }
 
 /* ---------- Focus + motion ---------- */
-
 .hm button:focus-visible {
   outline: 3px solid var(--hm-accent);
   outline-offset: 3px;
 }
-
-/* ---------- Smaller screens ---------- */
 
 @media (max-width: 900px) {
   .hm {
@@ -1228,11 +1211,9 @@ body {
 /* =============================================================
    Meetings tab  ·  mt- prefix
    ============================================================= */
-
-/* Page layout and shared panel styles */
 .mt {
   width: 100%;
-  height: calc(100vh - 144px);
+  height: 100%;
   display: grid;
   grid-template-columns: 420px minmax(0, 1fr);
   font-family: var(--ms-font);
@@ -1248,6 +1229,11 @@ body {
   border-right: 1px solid var(--ms-border);
   background: transparent;
   overflow-y: auto;
+}
+
+.schedule {
+  display: flex;
+  justify-content: center;
 }
 
 .mt__page-intro {
@@ -1798,9 +1784,7 @@ body {
 
 /* =============================================================
    Start / Join panel
-   Scoped to .mt-auth so it can't leak into the rest of .mt.
    ============================================================= */
-
 .mt-auth {
   --accent: var(--ms-primary);
   --accent-soft: rgba(var(--ms-primary-rgb), 0.22);
@@ -1820,8 +1804,8 @@ body {
   padding: 36px 30px 30px;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1px solid rgba(32, 54, 48, 0.08);
+  background: transparent;
+  border: 1px solid rgba(32, 54, 48, 0.6);
   border-radius: 20px;
   color: var(--text);
   font-family: var(--ms-font, "Aptos", "Segoe UI", system-ui, sans-serif);
@@ -1905,7 +1889,7 @@ html[data-appearance="dark"] .mt-auth {
   padding: 4px;
   margin-bottom: 22px;
   border-radius: 12px;
-  background: var(--surface);
+  background: transparent;
   box-shadow: var(--inset);
 }
 
@@ -1953,7 +1937,7 @@ html[data-appearance="dark"] .mt-auth {
   padding: 18px 46px 0 16px;
   border: 0;
   border-radius: 14px;
-  background: var(--surface);
+  background: transparent;
   box-shadow: var(--inset);
   color: var(--text);
   font: inherit;
@@ -2067,7 +2051,7 @@ html[data-appearance="dark"] .mt-auth {
   gap: 9px;
   border: 0;
   border-radius: 10px;
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 40%, black);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 600;
@@ -2080,7 +2064,7 @@ html[data-appearance="dark"] .mt-auth {
 
 .mt-auth__cta:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: color-mix(in srgb, var(--accent) 90%, black);
+  background: color-mix(in srgb, var(--accent) 20%, black);
 }
 
 .mt-auth__cta:active:not(:disabled) {
@@ -2179,7 +2163,7 @@ html[data-appearance="dark"] .mt-auth {
   box-shadow: var(--ms-shadow-sm);
 }
 
-/* Time badge — uses --item-accent set inline per meeting */
+/* Time badge */
 .ms-meeting-item__time-badge {
   flex: none;
   display: flex;
@@ -2298,8 +2282,6 @@ html[data-appearance="dark"] .mt-auth {
   gap: 8px;
 }
 
-/* Icon-only copy button */
-/* Join / Start call buttons */
 .ms-btn--orange {
   background: var(--ms-primary);
   color: #fff;
@@ -2311,7 +2293,7 @@ html[data-appearance="dark"] .mt-auth {
 
 /* ===== ContactsTab.css ===== */
 .ms-contact {
-  min-height: calc(100vh - 144px);
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2319,7 +2301,7 @@ html[data-appearance="dark"] .mt-auth {
 
 .ms-contacts-card {
   width: min(90%, 1120px);
-  height: min(600px, calc(100vh - 190px));
+  height: 100%;
   min-height: min(360px, calc(100vh - 240px));
   display: flex;
   flex-direction: column;
@@ -2367,9 +2349,13 @@ html[data-appearance="dark"] .mt-auth {
 
 .ms-contacts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
-  padding-bottom: 4px;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid var(--ms-border);
+  background: #1a291e;
+  border-radius: 15px;
 }
 
 .ms-contact-card {
@@ -2623,10 +2609,6 @@ html[data-appearance="dark"] .mt-auth {
 }
 
 /* ===== SupportTab.css ===== */
-/* ==========================================================================
-   SupportTab.tsx — Hardware Diagnostics & Support
-   ========================================================================== */
-
 .ms-devices-list {
   display: flex;
   flex-direction: column;
@@ -3087,11 +3069,6 @@ html[data-appearance="dark"] .mt-auth {
 }
 
 /* ===== responsive.css ===== */
-/* ==========================================================================
-   Responsive Adaptations
-   Applies to all components in the ms-layout system
-   ========================================================================== */
-
 @media (max-width: 1120px) {
   .ms-home-grid {
     grid-template-columns: 1fr;
@@ -3149,7 +3126,6 @@ html[data-appearance="dark"] .mt-auth {
     flex-direction: column;
   }
 
-  /* Rail turns into modern bottom navigation bar */
   .ms-rail {
     position: fixed;
     top: auto;
@@ -3219,10 +3195,6 @@ html[data-appearance="dark"] .mt-auth {
     display: flex;
   }
 
-  .ms-main {
-    padding: 20px 16px 90px;
-  }
-
   .ms-main--support {
     display: block;
   }
@@ -3283,7 +3255,6 @@ html[data-appearance="dark"] .mt-auth {
 .wk {
   width: min(100%, 1120px);
   margin: 0 auto;
-  padding: 18px 24px 40px;
   color: var(--ms-text-main);
 }
 .wk__heading,
@@ -3517,9 +3488,6 @@ html[data-appearance="dark"] .mt-auth {
   color: var(--ms-text-main);
   font: inherit;
   line-height: 1.7;
-}
-.wk_container {
-  border: 2px solid #fff;
 }
 
 .wk__select-label select:focus-visible,
@@ -3936,94 +3904,9 @@ html[data-appearance="dark"] .mt-auth {
   background: var(--ms-primary);
   transition: width 0.1s linear;
 }
-.call-notes {
-  position: absolute;
-  z-index: 20;
-  top: 20px;
-  right: 20px;
-  width: min(340px, calc(100vw - 32px));
-  padding: 10px !important;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: rgba(25, 33, 30, 0.96);
-  color: #eef4f1;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-}
-
-.call-notes header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.call-notes header button {
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.1);
-  color: inherit;
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-
-.call-notes header button:focus-visible {
-  outline: 2px solid var(--ms-primary);
+.notes-mic-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
   outline-offset: 2px;
-}
-
-.call-notes textarea {
-  width: 100%;
-  min-height: 220px;
-  max-height: 220px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 9px;
-  background: rgba(0, 0, 0, 0.2);
-  color: inherit;
-  font: inherit;
-  line-height: 1.6;
-  resize: vertical;
-  outline: none;
-}
-
-.call-notes textarea:focus-visible {
-  outline: none;
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.call-notes small {
-  display: block;
-  margin-top: 8px;
-  color: #a6b4ae;
-  font-size: 0.7rem;
-}
-
-.notes-footer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.notes-mic-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: inherit;
-  cursor: pointer;
-}
-
-.notes-mic-btn.listening {
-  background: var(--ms-danger);
-  border-color: var(--ms-danger);
-  animation: pulse-mic 1.4s ease-in-out infinite;
 }
 
 .notes-mic-btn:disabled {
@@ -4042,109 +3925,38 @@ html[data-appearance="dark"] .mt-auth {
 }
 
 .notes-interim {
-  font-style: italic;
-  opacity: 0.6;
-  font-size: 12px;
-  margin-top: 4px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #c9d6cf;
+  font-size: 0.78rem;
+  line-height: 1.45;
 }
 
 .notes-error {
-  color: var(--ms-danger-text);
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.notes-audio {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.notes-audio__copy {
-  display: grid;
-  flex: 1 1 100%;
-  gap: 3px;
-}
-
-.notes-audio__copy strong {
-  color: inherit;
-  font-size: 0.82rem;
-}
-
-.notes-audio__copy small {
-  margin: 0;
-  color: #a6b4ae;
-  font-size: 0.72rem;
-}
-
-.notes-audio__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.06);
-  color: inherit;
-  font: inherit;
-  font-size: 0.76rem;
-  cursor: pointer;
-}
-
-.notes-audio__button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.notes-audio__button:focus-visible,
-.notes-audio__playback a:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.55);
-  outline-offset: 2px;
-}
-
-.notes-audio__button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.notes-audio__button.is-recording {
-  border-color: rgba(var(--ms-danger-rgb), 0.55);
-  background: rgba(var(--ms-danger-rgb), 0.2);
-}
-
-.notes-audio__playback {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.notes-audio__playback audio {
-  width: 100%;
-  height: 36px;
-}
-
-.notes-audio__playback a {
-  color: #c6d9cf;
-  font-size: 0.74rem;
-}
-
-.notes-audio__error {
-  flex-basis: 100%;
-  margin: 0 !important;
+  margin: 8px 0 0;
   color: #f0aaa3;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .notes-mic-btn.listening {
     animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .call-notes {
+    top: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    padding: 13px !important;
+  }
+
+  .notes-audio {
+    padding: 10px;
   }
 }
 
@@ -4176,6 +3988,7 @@ html[data-appearance="dark"] {
   --ms-warning-soft: #39352c;
   --ms-warning-text: #ddc9a4;
   --ms-meter-track: #4b5e53;
+  --ms-warning-rgb: 203, 181, 139;
   color-scheme: dark;
 }
 
@@ -4250,9 +4063,45 @@ html[data-appearance="dark"] .ms-contact__search input {
   }
 }
 
-/* Shared visual rhythm across every dashboard tab */
-.ms-main {
-  padding: 24px 24px 32px;
+/* Each dashboard tab owns its page spacing. */
+.ms-main--home {
+  padding: 24px 32px 32px;
+}
+
+.ms-main--meetings {
+  padding: 16px 16px 24px;
+}
+
+.ms-main--schedule {
+  padding: 12px 20px 24px;
+}
+
+.ms-main--contacts {
+  padding: 24px 28px 32px;
+}
+
+.ms-main--library {
+  padding: 20px 28px 32px;
+}
+
+.ms-main--support {
+  padding: 24px 28px 32px;
+}
+
+.ms-main--insights {
+  padding: 12px 24px 28px;
+}
+
+.ms-main--spaces {
+  padding: 16px 24px 32px;
+}
+
+.ms-main--notes {
+  padding: 20px 28px 36px;
+}
+
+.ms-main--settings {
+  padding: 24px 32px 36px;
 }
 
 .ms-card,
@@ -4385,7 +4234,6 @@ html[data-appearance="dark"] .ms-contact__search input {
 
 .wk {
   max-width: 1120px;
-  padding: 12px 12px 36px;
 }
 
 .wk__heading {
@@ -4464,8 +4312,44 @@ html[data-appearance="dark"] .ms-contact__search input {
 }
 
 @media (max-width: 860px) {
-  .ms-main {
+  .ms-main--home {
     padding: 20px 16px 90px;
+  }
+
+  .ms-main--meetings {
+    padding: 8px 8px 90px;
+  }
+
+  .ms-main--schedule {
+    padding: 10px 12px 90px;
+  }
+
+  .ms-main--contacts {
+    padding: 18px 16px 90px;
+  }
+
+  .ms-main--library {
+    padding: 16px 18px 90px;
+  }
+
+  .ms-main--support {
+    padding: 18px 18px 90px;
+  }
+
+  .ms-main--insights {
+    padding: 12px 18px 90px;
+  }
+
+  .ms-main--spaces {
+    padding: 14px 18px 90px;
+  }
+
+  .ms-main--notes {
+    padding: 16px 16px 90px;
+  }
+
+  .ms-main--settings {
+    padding: 18px 20px 90px;
   }
 
   .mt {
@@ -4497,10 +4381,7 @@ html[data-appearance="dark"] .ms-contact__search input {
 
 /* =============================================================
    Insights bar chart  ·  wkc- prefix
-   Uses only --ms-* tokens, so the html[data-appearance="dark"] theme
-   works with no extra rules.
    ============================================================= */
-
 .wkc {
   --wkc-height: 220px;
   --wkc-axis-w: 32px;
@@ -4512,8 +4393,6 @@ html[data-appearance="dark"] .ms-contact__search input {
   column-gap: 12px;
   padding-top: 14px;
 }
-
-/* ---------- Y axis ---------- */
 
 .wkc__axis,
 .wkc__plot {
@@ -4532,8 +4411,6 @@ html[data-appearance="dark"] .ms-contact__search input {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Gridlines + baseline ---------- */
-
 .wkc__line {
   position: absolute;
   left: 0;
@@ -4547,8 +4424,6 @@ html[data-appearance="dark"] .ms-contact__search input {
 .wkc__line.is-base {
   border-top: 1px solid var(--ms-border-strong);
 }
-
-/* ---------- Bars ---------- */
 
 .wkc__bars {
   position: absolute;
@@ -4621,8 +4496,6 @@ html[data-appearance="dark"] .ms-contact__search input {
   background: color-mix(in srgb, var(--ms-primary) 45%, var(--ms-surface));
 }
 
-/* ---------- X axis ---------- */
-
 .wkc__days {
   grid-column: 2;
   display: grid;
@@ -4643,8 +4516,6 @@ html[data-appearance="dark"] .ms-contact__search input {
   font-weight: 700;
 }
 
-/* ---------- Motion ---------- */
-
 @keyframes wkc-rise {
   from {
     transform: scaleY(0);
@@ -4664,8 +4535,6 @@ html[data-appearance="dark"] .ms-contact__search input {
   }
 }
 
-/* ---------- Small screens ---------- */
-
 @media (max-width: 480px) {
   .wkc {
     --wkc-height: 180px;
@@ -4679,142 +4548,279 @@ html[data-appearance="dark"] .ms-contact__search input {
 }
 
 /* =============================================================
-   Notes tab: select tweaks + audio-to-text bar
-   Uses only --ms-* tokens, so dark mode works automatically.
+   Notes workspace  ·  wk- prefix
+   (Appended: scoped, token-driven styling for NotesWorkspace.tsx)
    ============================================================= */
 
-/* ---------- Meeting select ---------- */
-
-.wk__select-label select {
-  min-width: 220px;
+/* Neutralize the old stray border on the notes container */
+.wk_container {
+  border: 0;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 0;
 }
 
-.wk__select-label select:focus,
+/* ---------- Heading ---------- */
+.wk__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.wk__heading > div {
+  min-width: 0;
+}
+
+.wk__heading h1 {
+  margin: 8px 0 6px;
+  color: var(--ms-text-main);
+  font-family: var(--ms-font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.wk__heading p {
+  margin: 0;
+  color: var(--ms-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* ---------- Meeting selector ---------- */
+.wk__select-label select {
+  min-width: 200px;
+  height: 40px;
+  padding: 0 36px 0 14px;
+  border: 1px solid var(--ms-border-strong);
+  border-radius: var(--ms-radius-md);
+  background-color: var(--ms-surface);
+  color: var(--ms-text-main);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23697970' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.wk__select-label select:hover {
+  border-color: rgba(var(--ms-primary-rgb), 0.5);
+}
+
 .wk__select-label select:focus-visible {
   outline: none;
   border-color: var(--ms-primary);
+  box-shadow: 0 0 0 3px rgba(var(--ms-primary-rgb), 0.14);
+}
+
+.wk__select-label select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Notes card ---------- */
+.wk__notes-card {
+  display: flex;
+  flex-direction: column;
+  min-height: min(60vh, 580px);
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-lg);
+  background: var(--ms-surface);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.wk__note-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ms-border-subtle);
+  color: var(--ms-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.wk__note-meta > svg {
+  color: var(--ms-primary-text);
+  flex-shrink: 0;
+}
+
+.wk__save-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ms-emerald-soft);
+  color: var(--ms-success-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wk__save-state::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .wk__save-state.is-error {
+  background: var(--ms-danger-soft);
   color: var(--ms-danger-text);
 }
 
-/* ---------- Audio-to-text bar ---------- */
+.wk__save-button {
+  flex-shrink: 0;
+}
 
+/* ---------- Dictation bar ---------- */
 .wk__dictation {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  min-height: 60px;
   margin-top: 16px;
-  padding: 10px 12px;
-  border: 1px solid var(--ms-border);
+  padding: 12px 14px;
+  border: 1px dashed var(--ms-border-strong);
   border-radius: var(--ms-radius-md);
   background: var(--ms-surface-alt);
   transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease;
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .wk__dictation.is-recording {
-  border-color: color-mix(in srgb, var(--ms-danger) 45%, transparent);
-  background: var(--ms-danger-soft);
+  border-style: solid;
+  border-color: rgba(var(--ms-danger-rgb), 0.35);
+  background: color-mix(in srgb, var(--ms-danger-soft) 60%, var(--ms-surface));
 }
 
 .wk__dictation.is-paused {
-  border-color: color-mix(in srgb, var(--ms-warning) 45%, transparent);
+  border-style: solid;
+  border-color: rgba(var(--ms-warning-rgb), 0.35);
   background: var(--ms-warning-soft);
 }
 
 .wk__rec-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 18px 0 6px;
-  border: 1px solid var(--ms-border-strong);
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px 0 12px;
+  border: 0;
   border-radius: 999px;
-  background: var(--ms-surface);
-  color: var(--ms-text-main);
+  background: var(--ms-primary);
+  color: #fff;
   font: inherit;
-  font-size: var(--ms-text-sm);
+  font-size: 0.84rem;
   font-weight: 650;
   cursor: pointer;
   transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    transform 0.16s ease;
-}
-
-.wk__rec-btn-icon {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--ms-danger-soft);
-  color: var(--ms-danger-text);
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: var(--ms-shadow-sm);
 }
 
 .wk__rec-btn:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--ms-danger) 50%, transparent);
-  background: var(--ms-surface-hover);
+  background: var(--ms-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--ms-shadow-md);
 }
 
 .wk__rec-btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: none;
+}
+
+.wk__rec-btn:focus-visible {
+  outline: 2px solid var(--ms-primary);
+  outline-offset: 3px;
 }
 
 .wk__rec-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-.wk__rec-btn:focus-visible,
-.wk__rec-control:focus-visible {
-  outline: 2px solid var(--ms-primary);
-  outline-offset: 2px;
+.wk__rec-btn-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .wk__rec-hint {
   color: var(--ms-text-muted);
   font-size: 0.78rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .wk__rec-status {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border-strong);
   color: var(--ms-text-main);
-  font-size: var(--ms-text-sm);
-  font-weight: 650;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .wk__rec-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--ms-danger);
-}
-
-.wk__dictation.is-recording .wk__rec-dot {
-  animation: wk-rec-pulse 1.4s ease-in-out infinite;
+  animation: wk-pulse 1.4s ease-in-out infinite;
 }
 
 .wk__dictation.is-paused .wk__rec-dot {
   background: var(--ms-warning);
+  animation: none;
 }
 
 .wk__rec-time {
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid var(--ms-border);
   color: var(--ms-text-muted);
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+}
+
+@keyframes wk-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--ms-danger-rgb), 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(var(--ms-danger-rgb), 0);
+  }
 }
 
 .wk__rec-controls {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-left: auto;
@@ -4823,80 +4829,415 @@ html[data-appearance="dark"] .ms-contact__search input {
 .wk__rec-control {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 36px;
+  gap: 6px;
+  height: 34px;
   padding: 0 14px;
   border: 1px solid var(--ms-border-strong);
   border-radius: 999px;
   background: var(--ms-surface);
   color: var(--ms-text-main);
   font: inherit;
-  font-size: var(--ms-text-sm);
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    transform 0.16s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .wk__rec-control:hover {
-  background: var(--ms-surface-hover);
+  border-color: var(--ms-primary);
+  color: var(--ms-primary-text);
 }
 
-.wk__rec-control:active {
-  transform: translateY(1px);
+.wk__rec-control:focus-visible {
+  outline: 2px solid var(--ms-primary);
+  outline-offset: 2px;
 }
 
 .wk__rec-control--stop {
-  border-color: color-mix(in srgb, var(--ms-danger) 45%, transparent);
-  background: var(--ms-danger-soft);
+  border-color: rgba(var(--ms-danger-rgb), 0.4);
   color: var(--ms-danger-text);
 }
 
 .wk__rec-control--stop:hover {
-  background: color-mix(in srgb, var(--ms-danger) 18%, var(--ms-surface));
+  border-color: var(--ms-danger);
+  background: var(--ms-danger-soft);
+  color: var(--ms-danger-text);
 }
 
 .wk__rec-interim {
-  margin: 10px 2px 0;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--ms-primary);
+  border-radius: 0 var(--ms-radius-sm) var(--ms-radius-sm) 0;
+  background: var(--ms-primary-soft);
   color: var(--ms-text-muted);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-style: italic;
   line-height: 1.5;
 }
 
 .wk__rec-error {
-  margin: 10px 2px 0;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--ms-danger);
+  border-radius: 0 var(--ms-radius-sm) var(--ms-radius-sm) 0;
+  background: var(--ms-danger-soft);
   color: var(--ms-danger-text);
   font-size: 0.8rem;
-  line-height: 1.45;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
-@keyframes wk-rec-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--ms-danger-rgb), 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(var(--ms-danger-rgb), 0);
-  }
+/* ---------- Textarea ---------- */
+.wk__notes-card textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  margin: 18px 0 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-md);
+  background: var(--ms-surface-alt);
+  color: var(--ms-text-main);
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  resize: vertical;
+  overflow: hidden;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wk__dictation.is-recording .wk__rec-dot {
-    animation: none;
-  }
+.wk__notes-card textarea::placeholder {
+  color: var(--ms-text-subtle);
+  font-style: italic;
 }
 
-@media (max-width: 480px) {
+.wk__notes-card textarea:hover {
+  border-color: var(--ms-border-strong);
+}
+
+.wk__notes-card textarea:focus-visible {
+  outline: none;
+  border-color: var(--ms-primary);
+  background: var(--ms-surface);
+  box-shadow: 0 0 0 3px rgba(var(--ms-primary-rgb), 0.12);
+}
+
+/* ---------- Footer ---------- */
+.wk__notes-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ms-border-subtle);
+  color: var(--ms-text-subtle);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.wk__notes-footer span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 680px) {
+  .wk__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .wk__select-label,
+  .wk__select-label select {
+    width: 100%;
+  }
+
+  .wk__notes-card {
+    padding: 16px;
+    min-height: 0;
+  }
+
+  .wk__save-state {
+    margin-left: 0;
+  }
+
+  .wk__save-button {
+    margin-left: auto;
+  }
+
+  .wk__dictation {
+    padding: 10px 12px;
+  }
+
   .wk__rec-controls {
     width: 100%;
     margin-left: 0;
+    justify-content: flex-end;
   }
 
   .wk__rec-control {
     flex: 1;
     justify-content: center;
   }
+
+  .wk__notes-card textarea {
+    min-height: 220px;
+    padding: 14px 16px;
+  }
+
+  .wk__notes-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk__rec-dot {
+    animation: none;
+  }
+  .wk__rec-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* =============================================================
+   Quick Notes Floating Card (Redesigned)
+   ============================================================= */
+
+.call-notes {
+  position: absolute;
+  z-index: 20;
+  top: 20px;
+  right: 20px;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 50px);
+  display: flex;
+  flex-direction: column;
+  padding: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #1a221f; /* Matches your dark surface */
+  color: #eef4f1;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+}
+
+/* Header */
+.call-notes > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.call-notes > header strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.call-notes > header button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.call-notes > header button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* Main Textarea */
+.call-notes textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: none; /* Prevents the ugly resize handle */
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.call-notes textarea::placeholder {
+  color: rgba(226, 235, 230, 0.35);
+}
+
+.call-notes textarea:focus-visible {
+  border-color: rgba(143, 185, 168, 0.4); /* Using your primary color */
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Footer (Saved status + Mic) */
+.notes-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 15px !important;
+  margin: 5px 0 !important;
+  color: rgba(226, 235, 230, 0.5);
+  font-size: 0.75rem;
+}
+
+.notes-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Mic Button - Integrated and sleek */
+.notes-mic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.notes-mic-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.notes-mic-btn.listening {
+  background: #d88e87; /* Your danger color */
+  border-color: #e2aca6;
+  animation: pulse-mic 1.5s infinite;
+}
+
+/* Audio Recording Section */
+.notes-audio {
+  margin-top: 16px;
+  padding: 14px !important;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.notes-audio__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notes-audio__copy strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #eef4f1;
+  margin-bottom: 2px;
+}
+
+.notes-audio__copy small {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(226, 235, 230, 0.4);
+}
+
+/* The Record button */
+.notes-audio__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef4f1;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.notes-audio__button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.notes-audio__button.is-recording {
+  background: rgba(216, 142, 135, 0.15);
+  border-color: rgba(216, 142, 135, 0.3);
+  color: #e2aca6;
+}
+
+/* Call-layout notes refinements */
+.call-notes textarea {
+  min-height: 220px;
+  max-height: 320px;
+  resize: vertical;
+}
+
+.notes-footer {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 10px 0 !important;
+  padding: 0 !important;
+  color: #c0cbc4;
+}
+
+.notes-footer small,
+.notes-audio__copy small {
+  color: #b8c5bd;
+}
+
+.p2p .notes-mic-btn {
+  width: auto;
+  min-width: 88px;
+  height: 34px;
+  flex: 0 0 auto;
+  gap: 7px;
+  padding: 0 12px !important;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.p2p .notes-mic-btn:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.p2p .notes-mic-btn.listening {
+  background: var(--ms-danger);
+  border-color: var(--ms-danger);
 }

@@ -56,13 +56,18 @@
 }
 
 .status-dot.is-connected {
-  background-color: #2ecc71;
-  box-shadow: 0 0 8px #2ecc71;
+  background-color: #75c69a;
+  box-shadow: 0 0 8px rgba(117, 198, 154, 0.55);
 }
 
 .status-dot.is-disconnected {
-  background-color: #e74c3c;
-  box-shadow: 0 0 8px #e74c3c;
+  background-color: #d87770;
+  box-shadow: 0 0 8px rgba(216, 119, 112, 0.45);
+}
+
+.status-dot.is-connecting {
+  background-color: #d9ad64;
+  box-shadow: 0 0 8px rgba(217, 173, 100, 0.45);
 }
 
 .header-room-chip {
@@ -76,27 +81,16 @@
   font-size: 12px;
   color: var(--text-main, #e8efeb);
   white-space: nowrap;
+  min-width: 0;
+  max-width: 190px;
+  overflow: hidden;
 }
 
 .header-room-chip strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--accent-color, #8fb9a8);
-}
-
-.header-copy-btn {
-  background: rgba(var(--accent-rgb, 71, 121, 107), 0.18);
-  border: 1px solid rgba(var(--accent-rgb, 71, 121, 107), 0.32);
-  color: var(--accent-color, #8fb9a8);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.header-copy-btn:hover {
-  background: rgba(var(--accent-rgb, 71, 121, 107), 0.3);
-  color: var(--text-main, #e8efeb);
 }
 
 .call-type {
@@ -118,17 +112,29 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-color, #47796b);
-  box-shadow: 0 0 8px rgba(var(--accent-rgb, 71, 121, 107), 0.45);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.header-call-status__dot.is-connected {
+  background: #75c69a;
+  box-shadow: 0 0 8px rgba(117, 198, 154, 0.55);
+}
+
+.header-call-status__dot.is-connecting {
+  background: #d9ad64;
+  box-shadow: 0 0 8px rgba(217, 173, 100, 0.45);
+}
+
+.header-call-status__dot.is-disconnected {
+  background: #d87770;
+  box-shadow: 0 0 8px rgba(216, 119, 112, 0.45);
 }
 
 .header-call-status__timer {
   color: var(--text-muted, #b2c0b8);
   font-variant-numeric: tabular-nums;
-}
-
-.header-copy-btn {
-  -webkit-app-region: no-drag;
 }
 
 .header-mute-btn,
@@ -204,7 +210,9 @@
   }
 
   .header-room-chip {
-    display: none;
+    max-width: 130px;
+    padding: 3px 7px;
+    font-size: 11px;
   }
 
   .header-call-status > span:nth-child(2) {

@@ -4,7 +4,12 @@ import "../styles/homePage.css";
 //import { Icon } from "../../components/svgIcons";
 import { useTimeout } from "../../hooks/useTimeout";
 import { initialMeetings, PAGE_META } from "../../types/homePage.data";
-import type { Meeting, NavId, RecentCall, RoomMode } from "../../types/homePage.types";
+import type {
+  Meeting,
+  NavId,
+  RecentCall,
+  RoomMode,
+} from "../../types/homePage.types";
 import { extractRoomId } from "../../types/homePage.utils";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -108,12 +113,7 @@ function getDefaultMeetings(now: Date): Meeting[] {
     const [clock, period] = meeting.time.split(" ");
     const [hours, minutes] = clock.split(":").map(Number);
     const startsAt = new Date(now);
-    startsAt.setHours(
-      (hours % 12) + (period === "PM" ? 12 : 0),
-      minutes,
-      0,
-      0,
-    );
+    startsAt.setHours((hours % 12) + (period === "PM" ? 12 : 0), minutes, 0, 0);
     if (startsAt <= now) startsAt.setDate(startsAt.getDate() + 1);
     return { ...meeting, startsAt: startsAt.toISOString() };
   });
@@ -149,11 +149,12 @@ export default function HomePage() {
   const [roomModeHint, setRoomModeHint] = useState<RoomMode>("create");
   const [roomModeRequestId, setRoomModeRequestId] = useState(0);
   const [recentCalls, setRecentCalls] = useState(readRecentCalls);
-  const [scheduledMeetings, setScheduledMeetings] =
-    useState(readScheduledMeetings);
-  const [scheduleStorageError, setScheduleStorageError] = useState<string | null>(
-    null,
+  const [scheduledMeetings, setScheduledMeetings] = useState(
+    readScheduledMeetings,
   );
+  const [scheduleStorageError, setScheduleStorageError] = useState<
+    string | null
+  >(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { scheduleTimeout } = useTimeout();
 
@@ -215,7 +216,9 @@ export default function HomePage() {
       : "Oka";
     document.title = title;
     if (isTauri()) {
-      getCurrentWindow().setTitle(title).catch(() => {});
+      getCurrentWindow()
+        .setTitle(title)
+        .catch(() => {});
     }
   }, [activeNav]);
 
@@ -229,8 +232,10 @@ export default function HomePage() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         (event.key === "/" ||
-          (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) ||
-          (event.key.toLowerCase() === "f" && (event.metaKey || event.ctrlKey))) &&
+          (event.key.toLowerCase() === "k" &&
+            (event.metaKey || event.ctrlKey)) ||
+          (event.key.toLowerCase() === "f" &&
+            (event.metaKey || event.ctrlKey))) &&
         document.activeElement !== searchInputRef.current
       ) {
         event.preventDefault();
@@ -276,17 +281,19 @@ export default function HomePage() {
       typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
         ? crypto.randomUUID()
         : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    setRecentCalls((calls) => [
-      {
-        id: callId,
-        roomId,
-        title: title || roomId.replaceAll("-", " "),
-        attendees: "You and invited guests",
-        duration: "In progress",
-        startedAt: new Date().toISOString(),
-      },
-      ...calls,
-    ].slice(0, 20));
+    setRecentCalls((calls) =>
+      [
+        {
+          id: callId,
+          roomId,
+          title: title || roomId.replaceAll("-", " "),
+          attendees: "You and invited guests",
+          duration: "In progress",
+          startedAt: new Date().toISOString(),
+        },
+        ...calls,
+      ].slice(0, 20),
+    );
     const params = new URLSearchParams({
       room: roomId,
       name: "Alex Johnson",
@@ -295,7 +302,8 @@ export default function HomePage() {
       callId,
     });
     if (preferences.cameraId) params.set("cameraDevice", preferences.cameraId);
-    if (preferences.microphoneId) params.set("microphoneDevice", preferences.microphoneId);
+    if (preferences.microphoneId)
+      params.set("microphoneDevice", preferences.microphoneId);
     navigate(`/room?${params.toString()}`);
   };
 
@@ -343,10 +351,7 @@ export default function HomePage() {
   };
 
   const queryText = query.trim().toLowerCase();
-  const upcomingMeetings = [
-    ...getDefaultMeetings(now),
-    ...scheduledMeetings,
-  ]
+  const upcomingMeetings = [...getDefaultMeetings(now), ...scheduledMeetings]
     .filter(
       (meeting) =>
         meeting.startsAt && Date.parse(meeting.startsAt) > now.getTime(),
@@ -405,7 +410,7 @@ export default function HomePage() {
           onJoinMeeting={handleJoinMeeting}
         />
         <main
-          className={`ms-main${activeNav === "support" ? " ms-main--support" : ""}`}
+          className={`ms-main ms-main--${activeNav}${activeNav === "support" ? " ms-main--support" : ""}`}
         >
           <PageHeader
             activeNav={activeNav}

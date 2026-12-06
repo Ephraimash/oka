@@ -19,14 +19,23 @@ const RTC_CONFIG: RTCConfiguration = {
   ],
 };
 
+function getCameraConstraints(deviceId: string | null): MediaTrackConstraints {
+  return deviceId
+    ? {
+        deviceId: { exact: deviceId },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      }
+    : { width: { ideal: 1280 }, height: { ideal: 720 } };
+}
+
 export default function PP() {
   const [isSharing, setIsSharing] = useState(false);
   const [showControls, setShowControls] = useState(true);
   const [callDurationSeconds, setCallDurationSeconds] = useState(0);
 
   // Signaling & WebRTC States
-  const [isConnected, setIsConnected] = useState(false);
-  const [statusText, setStatusText] = useState("Connecting to server...");
+  const [statusText, setStatusText] = useState("Connecting to server…");
   const [remotePeerName, setRemotePeerName] = useState("Guest User");
   const [hasRemoteStream, setHasRemoteStream] = useState(false);
   const [signalError, setSignalError] = useState<string | null>(null);
@@ -45,6 +54,10 @@ export default function PP() {
   const microphoneDeviceId = searchParams.get("microphoneDevice");
   const [isMuted, setIsMuted] = useState(!microphoneInitiallyEnabled);
   const [isCamOff, setIsCamOff] = useState(!cameraInitiallyEnabled);
+  const [isCameraLoading, setIsCameraLoading] = useState(true);
+  const cameraOffRef = useRef(!cameraInitiallyEnabled);
+  const cameraTrackRef = useRef<MediaStreamTrack | null>(null);
+  const cameraSenderRef = useRef<RTCRtpSender | null>(null);
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [callNotes, setCallNotes] = useState(() => {
     try {
@@ -80,6 +93,12 @@ export default function PP() {
   const localStreamRef = useRef<MediaStream | null>(null);
   const screenStreamRef = useRef<MediaStream | null>(null);
 
+  useEffect(() => {
+    if (!isCamOff && localVideoRef.current && localStreamRef.current) {
+      localVideoRef.current.srcObject = localStreamRef.current;
+    }
+  }, [isCamOff]);
+
   // Connection Refs
   const socketRef = useRef<Socket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -88,12 +107,13 @@ export default function PP() {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    if (!hasRemoteStream) return;
     const id = window.setInterval(
       () => setCallDurationSeconds((seconds) => seconds + 1),
       1000,
     );
     return () => window.clearInterval(id);
-  }, []);
+  }, [hasRemoteStream]);
 
   useEffect(() => {
     const handleNotesShortcut = (event: KeyboardEvent) => {
@@ -163,6 +183,7 @@ export default function PP() {
       pcRef.current.close();
       pcRef.current = null;
     }
+    cameraSenderRef.current = null;
 
     const pc = new RTCPeerConnection(RTC_CONFIG);
     pcRef.current = pc;
@@ -171,8 +192,14 @@ export default function PP() {
     // Add local media tracks to peer connection
     if (localStreamRef.current) {
       localStreamRef.current.getTracks().forEach((track) => {
-        pc.addTrack(track, localStreamRef.current!);
+        const sender = pc.addTrack(track, localStreamRef.current!);
+        if (track.kind === "video") cameraSenderRef.current = sender;
       });
+    }
+    if (!cameraSenderRef.current) {
+      cameraSenderRef.current = pc.addTransceiver("video", {
+        direction: "sendrecv",
+      }).sender;
     }
 
     // ICE Candidate handler
@@ -209,7 +236,8 @@ export default function PP() {
         pc.connectionState === "disconnected" ||
         pc.connectionState === "failed"
       ) {
-        setStatusText("Reconnecting...");
+        setHasRemoteStream(false);
+        setStatusText("Reconnecting…");
       } else if (pc.connectionState === "closed") {
         setHasRemoteStream(false);
       }
@@ -226,13 +254,9 @@ export default function PP() {
       // 1. Get user media
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: cameraDeviceId
-            ? {
-                deviceId: { exact: cameraDeviceId },
-                width: { ideal: 1280 },
-                height: { ideal: 720 },
-              }
-            : { width: { ideal: 1280 }, height: { ideal: 720 } },
+          video: cameraOffRef.current
+            ? false
+            : getCameraConstraints(cameraDeviceId),
           audio: microphoneDeviceId
             ? {
                 deviceId: { exact: microphoneDeviceId },
@@ -248,18 +272,20 @@ export default function PP() {
         }
 
         localStreamRef.current = stream;
-        stream.getVideoTracks().forEach((track) => {
-          track.enabled = cameraInitiallyEnabled;
-        });
+        const cameraTrack = stream.getVideoTracks()[0] ?? null;
+        cameraTrackRef.current = cameraTrack;
+        if (cameraTrack && cameraOffRef.current) cameraTrack.stop();
         stream.getAudioTracks().forEach((track) => {
           track.enabled = microphoneInitiallyEnabled;
         });
         if (localVideoRef.current) {
           localVideoRef.current.srcObject = stream;
         }
+        setIsCameraLoading(false);
       } catch (err) {
         console.error("Camera/Mic access error:", err);
         setSignalError("Could not access camera or microphone.");
+        setIsCameraLoading(false);
       }
 
       // 2. Initialize Socket.IO client connected to backend server.js
@@ -269,8 +295,7 @@ export default function PP() {
       socketRef.current = socket;
 
       socket.on("connect", () => {
-        setIsConnected(true);
-        setStatusText("Waiting for participant to join...");
+        setStatusText("Waiting for participant");
         // Join room per server.js protocol
         socket.emit("join-room", {
           roomId,
@@ -286,7 +311,7 @@ export default function PP() {
             const peer = peers[0];
             targetPeerIdRef.current = peer.socketId;
             setRemotePeerName(peer.displayName || "Guest User");
-            setStatusText(`Connecting to ${peer.displayName || "Guest"}...`);
+            setStatusText("Connecting to participant…");
 
             try {
               const pc = createPeerConnection(peer.socketId);
@@ -313,7 +338,7 @@ export default function PP() {
         (peer: { socketId: string; displayName: string }) => {
           targetPeerIdRef.current = peer.socketId;
           setRemotePeerName(peer.displayName || "Guest User");
-          setStatusText(`Participant joined: ${peer.displayName || "Guest"}`);
+          setStatusText("Connecting to participant…");
         },
       );
 
@@ -400,7 +425,7 @@ export default function PP() {
           }
           setHasRemoteStream(false);
           targetPeerIdRef.current = null;
-          setStatusText("Participant has left the room");
+          setStatusText("Waiting for participant");
         }
       });
 
@@ -411,7 +436,7 @@ export default function PP() {
       });
 
       socket.on("disconnect", () => {
-        setIsConnected(false);
+        setHasRemoteStream(false);
         setStatusText("Disconnected from server");
       });
     }
@@ -461,13 +486,61 @@ export default function PP() {
   };
 
   // Video on/off
-  const toggleCamera = () => {
-    if (localStreamRef.current) {
-      const nextCamOff = !isCamOff;
-      localStreamRef.current.getVideoTracks().forEach((track) => {
-        track.enabled = !nextCamOff;
+  const toggleCamera = async () => {
+    if (!cameraOffRef.current) {
+      cameraOffRef.current = true;
+      setIsCamOff(true);
+      cameraTrackRef.current?.stop();
+      if (!isSharing && cameraSenderRef.current) {
+        try {
+          await cameraSenderRef.current.replaceTrack(null);
+        } catch (err) {
+          console.error("Could not stop sending camera video:", err);
+          setSignalError("Could not turn off the camera stream.");
+        }
+      }
+      return;
+    }
+
+    setIsCameraLoading(true);
+    let acquiredTrack: MediaStreamTrack | null = null;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: getCameraConstraints(cameraDeviceId),
+        audio: false,
       });
-      setIsCamOff(nextCamOff);
+      const cameraTrack = stream.getVideoTracks()[0];
+      if (!cameraTrack) {
+        stream.getTracks().forEach((track) => track.stop());
+        throw new Error("The camera did not provide a video track.");
+      }
+      acquiredTrack = cameraTrack;
+
+      const localStream = localStreamRef.current ?? new MediaStream();
+      const oldCameraTrack = cameraTrackRef.current;
+
+      if (!isSharing && cameraSenderRef.current) {
+        await cameraSenderRef.current.replaceTrack(cameraTrack);
+      }
+
+      if (oldCameraTrack && localStream.getTracks().includes(oldCameraTrack)) {
+        localStream.removeTrack(oldCameraTrack);
+      }
+      if (!localStream.getTracks().includes(cameraTrack)) {
+        localStream.addTrack(cameraTrack);
+      }
+      localStreamRef.current = localStream;
+      cameraTrackRef.current = cameraTrack;
+      cameraOffRef.current = false;
+      setIsCamOff(false);
+    } catch (err) {
+      acquiredTrack?.stop();
+      console.error("Could not turn on the camera:", err);
+      setSignalError(
+        "Could not turn on the camera. Check camera access and try again.",
+      );
+    } finally {
+      setIsCameraLoading(false);
     }
   };
 
@@ -482,13 +555,8 @@ export default function PP() {
         const screenTrack = screenStream.getVideoTracks()[0];
 
         // Replace video track in RTCPeerConnection sender
-        if (pcRef.current) {
-          const sender = pcRef.current
-            .getSenders()
-            .find((s) => s.track?.kind === "video");
-          if (sender) {
-            await sender.replaceTrack(screenTrack);
-          }
+        if (cameraSenderRef.current) {
+          await cameraSenderRef.current.replaceTrack(screenTrack);
         }
 
         setIsSharing(true);
@@ -511,14 +579,9 @@ export default function PP() {
       screenStreamRef.current = null;
     }
 
-    const camTrack = localStreamRef.current?.getVideoTracks()[0];
-    if (camTrack && pcRef.current) {
-      const sender = pcRef.current
-        .getSenders()
-        .find((s) => s.track?.kind === "video");
-      if (sender) {
-        await sender.replaceTrack(camTrack);
-      }
+    const camTrack = cameraOffRef.current ? null : cameraTrackRef.current;
+    if (cameraSenderRef.current) {
+      await cameraSenderRef.current.replaceTrack(camTrack);
     }
 
     setIsSharing(false);
@@ -566,25 +629,29 @@ export default function PP() {
 
   // Copy room link
   const handleCopyInvite = () => {
-    const inviteUrl = window.location.origin.includes("tauri")
-      ? `https://oka.io/room/${encodeURIComponent(roomId)}`
-      : `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomId)}`;
     navigator.clipboard?.writeText(inviteUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
+  const inviteUrl = window.location.origin.includes("tauri")
+    ? `https://oka.io/room/${encodeURIComponent(roomId)}`
+    : `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomId)}`;
 
   return (
     <div className="p2p" onMouseMove={handleMouseMove}>
       <Header
         statusText={statusText}
-        isConnected={isConnected && hasRemoteStream}
+        connectionState={
+          hasRemoteStream || statusText === "Connected"
+            ? "connected"
+            : statusText === "Disconnected from server"
+              ? "disconnected"
+              : "connecting"
+        }
         roomId={roomId}
         callDuration={callDuration}
         isMuted={isMuted}
         onToggleMute={toggleMute}
-        onCopyRoom={handleCopyInvite}
-        copied={copied}
       />
 
       {/* Signaling Error Toast */}
@@ -651,26 +718,22 @@ export default function PP() {
               </div>
               <h3 className="waiting-title">Waiting for Partner to Join</h3>
               <p className="waiting-desc">
-                Share this room code with another participant to start your
+                Share this invite link with another participant to start your
                 encrypted peer-to-peer video call.
               </p>
               <div className="waiting-code-box">
-                <span>{roomId}</span>
+                <span>{inviteUrl}</span>
               </div>
-              <button
-                type="button"
-                className="waiting-copy-btn"
-                onClick={handleCopyInvite}
-              >
-                {copied ? "Link Copied!" : "Copy Invite Link"}
-              </button>
+              <div>
+                <button onClick={handleCopyInvite}>Copy invite</button>
+              </div>
             </div>
           )}
 
           {/* Guest Name Tag */}
-          <div className="name-tag">
-            <span>{hasRemoteStream ? remotePeerName : "Waiting..."}</span>
-            {hasRemoteStream && (
+          {hasRemoteStream && (
+            <div className="name-tag">
+              <span>{remotePeerName}</span>
               <span
                 style={{
                   width: 6,
@@ -680,8 +743,8 @@ export default function PP() {
                   display: "inline-block",
                 }}
               />
-            )}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* USER (Picture-in-Picture) */}
@@ -730,6 +793,7 @@ export default function PP() {
               aria-label={isCamOff ? "Turn Camera On" : "Turn Camera Off"}
               aria-pressed={isCamOff}
               title={isCamOff ? "Turn Camera On" : "Turn Camera Off"}
+              disabled={isCameraLoading}
             >
               <Icon name={isCamOff ? "video-off" : "video"} size={20} />
             </button>
@@ -747,10 +811,11 @@ export default function PP() {
             </button>
 
             <button
+              type="button"
               className="control-btn"
               onClick={handleCopyInvite}
-              aria-label="Copy Invite Link"
-              title="Copy Room Link"
+              aria-label={copied ? "Invite link copied" : "Copy invite link"}
+              title={copied ? "Invite link copied" : "Copy invite link"}
             >
               <Icon name={copied ? "check" : "copy"} size={19} />
             </button>
@@ -761,7 +826,7 @@ export default function PP() {
                 isNotesOpen ? "Close quick notes" : "Open quick notes"
               }
               aria-pressed={isNotesOpen}
-              title="Meeting notes"
+              title={isNotesOpen ? "Close quick notes" : "Open quick notes"}
             >
               <Icon name="file-text" size={19} />
             </button>

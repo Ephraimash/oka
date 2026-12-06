@@ -273,41 +273,44 @@ export default function InNotes({
           onClick={toggleMic}
           disabled={isAudioRecording}
           aria-label={
-            isListening ? "Stop transcription" : "Start transcription"
+            isListening ? "Stop dictation" : "Dictate speech"
           }
           aria-pressed={isListening}
-          title={isListening ? "Stop transcription" : "Transcribe with mic"}
+          title={isListening ? "Stop dictation" : "Dictate speech into notes"}
         >
           <Icon name={isListening ? "mic-off" : "mic"} size={16} />
+          <span>{isListening ? "Stop" : "Dictate"}</span>
         </button>
         <small>Saved on this device · only visible to you</small>
       </div>
 
       <section className="notes-audio" aria-label="Audio recording">
-        <div className="notes-audio__copy">
-          <strong>Audio recording</strong>
-          <small>Record from your microphone, then play or download it.</small>
+        <div className="notes-audio__header">
+          <div className="notes-audio__copy">
+            <strong>Audio recording</strong>
+            <small>Record a clip to play back or download.</small>
+          </div>
+          {isAudioRecording ? (
+            <button
+              type="button"
+              className="notes-audio__button is-recording"
+              onClick={stopAudioRecording}
+            >
+              <Icon name="mic-off" size={15} />
+              Stop
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="notes-audio__button"
+              onClick={startAudioRecording}
+              disabled={isListening}
+            >
+              <Icon name="mic" size={15} />
+              Record
+            </button>
+          )}
         </div>
-        {isAudioRecording ? (
-          <button
-            type="button"
-            className="notes-audio__button is-recording"
-            onClick={stopAudioRecording}
-          >
-            <Icon name="mic-off" size={15} />
-            Stop recording
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="notes-audio__button"
-            onClick={startAudioRecording}
-            disabled={isListening}
-          >
-            <Icon name="mic" size={15} />
-            Record audio
-          </button>
-        )}
         {audioUrl && (
           <div className="notes-audio__playback">
             <audio controls src={audioUrl} aria-label="Recorded audio playback" />

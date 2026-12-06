@@ -6,33 +6,29 @@ import WindowControls from "./WindowControls";
 
 interface HeaderProps {
   statusText?: string;
-  isConnected?: boolean;
+  connectionState?: "connecting" | "connected" | "disconnected";
   roomId?: string;
   callType?: string;
   callDuration?: string;
   isMuted?: boolean;
-  onCopyRoom?: () => void;
   onToggleMute?: () => void;
-  copied?: boolean;
 }
 
 export default function Header({
   statusText = "Connected",
-  isConnected = true,
+  connectionState = "connected",
   roomId,
   callType = "1:1 Call",
   callDuration = "00:00",
   isMuted = false,
-  onCopyRoom,
   onToggleMute,
-  copied = false,
 }: HeaderProps) {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
   const handleTitlebarDoubleClick = (event: React.MouseEvent) => {
     if (
       (event.target as HTMLElement).closest(
-        "button, input, a, select, textarea, .ms-window-controls, .header-copy-btn, .header-mute-btn",
+        "button, input, a, select, textarea, .ms-window-controls, .header-mute-btn",
       )
     ) {
       return;
@@ -60,7 +56,7 @@ export default function Header({
           <span data-tauri-drag-region>Live call</span>
         </span>
         <span
-          className={`status-dot ${isConnected ? "is-connected" : "is-disconnected"}`}
+          className={`status-dot is-${connectionState}`}
           data-tauri-drag-region
         />
         <span className="status-text" data-tauri-drag-region>
@@ -69,17 +65,7 @@ export default function Header({
 
         {roomId && (
           <span className="header-room-chip" data-tauri-drag-region>
-            Room: <strong>{roomId}</strong>
-            {onCopyRoom && (
-              <button
-                type="button"
-                className="header-copy-btn"
-                onClick={onCopyRoom}
-                title="Copy meeting invite link"
-              >
-                {copied ? "Copied!" : "Copy Link"}
-              </button>
-            )}
+            Room: <strong>{roomId.length > 10 ? `${roomId.slice(0, 9)}…` : roomId}</strong>
           </span>
         )}
       </div>
@@ -90,7 +76,7 @@ export default function Header({
           data-tauri-drag-region
         >
           <span
-            className="header-call-status__dot"
+            className={`header-call-status__dot is-${connectionState}`}
             data-tauri-drag-region
           />
           <span data-tauri-drag-region>{callType}</span>

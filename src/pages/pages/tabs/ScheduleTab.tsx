@@ -109,7 +109,7 @@ export default function ScheduleTab({
 
   return (
     <div className="mt">
-      <section className="mt__left" aria-label="Schedule a meeting">
+      <section className="mt__left schedule" aria-label="Schedule a meeting">
         <div className="mt__page-intro">
           <h2>Plan a meeting</h2>
           <p>
@@ -163,24 +163,6 @@ export default function ScheduleTab({
                     setFormError(null);
                   }}
                 />
-              </label>
-              <label className="mt__field">
-                <span className="mt__label">Duration</span>
-                <select
-                  className="mt__input"
-                  value={scheduleData.duration}
-                  onChange={(event) =>
-                    setScheduleData({
-                      ...scheduleData,
-                      duration: event.target.value,
-                    })
-                  }
-                >
-                  <option value="15">15 min</option>
-                  <option value="30">30 min</option>
-                  <option value="45">45 min</option>
-                  <option value="60">1 hour</option>
-                </select>
               </label>
             </div>
 
