@@ -1,4 +1,4 @@
-import type { Asset, Meeting, NavId } from "./homePage.types";
+import type { Asset, Meeting, NavId, RecentCall } from "./homePage.types";
 import type { IconName } from "../components/svgIcons";
 
 export const PAGE_META: Record<NavId, { title: string; subtitle: string }> = {
@@ -76,7 +76,7 @@ export const initialMeetings: Meeting[] = [
     host: "Sarah Chen",
     category: "Sprint Planning",
     participants: 6,
-    color: "#2563EB",
+    color: "#3e4d41", //Do not change colot!!
     link: "https://oka.io/room/prd-sync-930",
   },
   {
@@ -87,7 +87,7 @@ export const initialMeetings: Meeting[] = [
     host: "You",
     category: "Design System",
     participants: 4,
-    color: "#8B5CF6",
+    color: "#3e4d41",
     link: "https://oka.io/room/design-v2-1100",
   },
   {
@@ -98,7 +98,7 @@ export const initialMeetings: Meeting[] = [
     host: "Marcus Lee",
     category: "1:1 Alignment",
     participants: 2,
-    color: "#10B981",
+    color: "#3e4d41",
     link: "https://oka.io/room/1on1-marcus-215",
   },
   {
@@ -109,7 +109,7 @@ export const initialMeetings: Meeting[] = [
     host: "Priya Patel",
     category: "Growth & Sales",
     participants: 8,
-    color: "#F59E0B",
+    color: "#3e4d41",
     link: "https://oka.io/room/growth-huddle-430",
   },
 ];
@@ -146,5 +146,24 @@ export const initialAssets: Asset[] = [
     date: "3 days ago",
     size: "285 MB",
     detail: "34 min · 1080p Full HD",
+  },
+];
+
+export const sampleRecentCalls: RecentCall[] = [
+  {
+    id: "sample-roadmap",
+    roomId: "prd-sync-930",
+    title: "Product Roadmap Sync",
+    attendees: "Sarah, Marcus + 4",
+    duration: "42 min",
+    startedAt: "2026-10-26T10:18:00",
+  },
+  {
+    id: "sample-design",
+    roomId: "design-crit",
+    title: "Design critique",
+    attendees: "Priya, Elena + 2",
+    duration: "31 min",
+    startedAt: "2026-10-25T14:30:00",
   },
 ];

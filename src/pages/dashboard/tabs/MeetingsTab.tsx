@@ -45,15 +45,22 @@ export default function MeetingsTab({
   const titleInputRef = useRef<HTMLInputElement>(null);
 
   const handleCreateRoom = () => {
-    const title = newRoomTitle.trim();
+    const trimmedTitle = newRoomTitle.trim();
 
-    // Persist once, at the moment of creation — not on every click/keystroke
-    if (title) {
-      try {
-        localStorage.setItem("meetingName", title);
-      } catch (error) {
-        console.error("Could not persist meeting name:", error);
-      }
+    // Fall back to the current time when no title was provided
+    const title =
+      trimmedTitle ||
+      new Date().toLocaleString([], {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      });
+
+    try {
+      localStorage.setItem("meetingName", title);
+    } catch (error) {
+      console.error("Could not persist meeting name:", error);
     }
 
     const roomId =
@@ -64,7 +71,7 @@ export default function MeetingsTab({
           "-" +
           Math.random().toString(36).slice(2);
 
-    onOpenRoom("oka-" + roomId, camEnabled, micEnabled, title || undefined);
+    onOpenRoom("oka-" + roomId, camEnabled, micEnabled, title);
   };
 
   return (

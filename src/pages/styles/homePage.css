@@ -3511,6 +3511,7 @@ html[data-appearance="dark"] .mt-auth {
 }
 
 .wk__settings {
+  width: 100%;
   max-width: 760px;
   padding: 6px 22px;
 }
@@ -4100,8 +4101,26 @@ html[data-appearance="dark"] .ms-contact__search input {
   padding: 20px 28px 36px;
 }
 
+.wk--set {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .ms-main--settings {
-  padding: 24px 32px 36px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px 24px;
+}
+
+.ms-main--settings > .wk[aria-label="settings workspace"] {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .ms-card,

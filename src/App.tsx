@@ -1,14 +1,14 @@
 import { Routes, Route } from "react-router-dom";
-import Auth from "./pages/login/loginPage";
-import HomePage from "./pages/pages/homePage";
-import PP from "./layout/2p";
+import Auth from "./pages/auth/loginPage";
+import HomePage from "./pages/dashboard/homePage";
+import MeetingRoom from "./pages/meeting/MeetingRoom";
 
 function App() {
   return (
     <div className="app">
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/room" element={<PP />} />
+        <Route path="/room" element={<MeetingRoom />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="*" element={<HomePage />} />
       </Routes>

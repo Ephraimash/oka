@@ -3,7 +3,11 @@ import { useNavigate } from "react-router-dom";
 import "../styles/homePage.css";
 //import { Icon } from "../../components/svgIcons";
 import { useTimeout } from "../../hooks/useTimeout";
-import { initialMeetings, PAGE_META } from "../../types/homePage.data";
+import {
+  initialMeetings,
+  PAGE_META,
+  sampleRecentCalls,
+} from "../../types/homePage.data";
 import type {
   Meeting,
   NavId,
@@ -27,28 +31,10 @@ import {
   NotesWorkspace,
   SettingsWorkspace,
   SpacesWorkspace,
-} from "./tabs";
+} from "../../hooks";
 
 const recentCallKey = "oka-recent-calls";
 const scheduledMeetingKey = "oka-scheduled-meetings";
-const sampleRecentCalls: RecentCall[] = [
-  {
-    id: "sample-roadmap",
-    roomId: "prd-sync-930",
-    title: "Product Roadmap Sync",
-    attendees: "Sarah, Marcus + 4",
-    duration: "42 min",
-    startedAt: "2026-10-26T10:18:00",
-  },
-  {
-    id: "sample-design",
-    roomId: "design-crit",
-    title: "Design critique",
-    attendees: "Priya, Elena + 2",
-    duration: "31 min",
-    startedAt: "2026-10-25T14:30:00",
-  },
-];
 
 function readRecentCalls(): RecentCall[] {
   try {

@@ -1,0 +1,10 @@
+export { default as ContactsTab } from "../pages/dashboard/tabs/ContactsTab";
+export { default as HomeTab } from "../pages/dashboard/tabs/HomeTab";
+export { default as LibraryTab } from "../pages/dashboard/tabs/LibraryTab";
+export { default as MeetingsTab } from "../pages/dashboard/tabs/MeetingsTab";
+export { default as ScheduleTab } from "../pages/dashboard/tabs/ScheduleTab";
+export { default as SupportTab } from "../pages/dashboard/tabs/SupportTab";
+export { default as InsightsWorkspace } from "../pages/dashboard/tabs/InsightsWorkspace";
+export { default as NotesWorkspace } from "../pages/dashboard/tabs/NotesWorkspace";
+export { default as SettingsWorkspace } from "../pages/dashboard/tabs/SettingsWorkspace";
+export { default as SpacesWorkspace } from "../pages/dashboard/tabs/SpacesWorkspace";

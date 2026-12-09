@@ -3,10 +3,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { io, Socket } from "socket.io-client";
-import "../pages/styles/2p.css";
-import Header from "../components/header";
-import { Icon } from "../components/svgIcons";
-import InNotes from "../components/QuickNotes";
+import "../styles/2p.css";
+import Header from "../../components/header";
+import { Icon } from "../../components/svgIcons";
+import InNotes from "../../components/QuickNotes";
 
 const SIGNALING_SERVER_URL =
   import.meta.env.VITE_SIGNALING_SERVER_URL || "http://localhost:3001";
@@ -29,7 +29,7 @@ function getCameraConstraints(deviceId: string | null): MediaTrackConstraints {
     : { width: { ideal: 1280 }, height: { ideal: 720 } };
 }
 
-export default function PP() {
+export default function MeetingRoom() {
   const [isSharing, setIsSharing] = useState(false);
   const [showControls, setShowControls] = useState(true);
   const [callDurationSeconds, setCallDurationSeconds] = useState(0);
