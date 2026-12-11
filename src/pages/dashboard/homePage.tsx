@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/homePage.css";
 //import { Icon } from "../../components/svgIcons";
 import { useTimeout } from "../../hooks/useTimeout";
 import {
@@ -381,9 +380,9 @@ export default function HomePage() {
   });
 
   return (
-    <div className="ms-layout">
+    <div className="ms-layout [box-sizing:border-box] [&_*]:[box-sizing:border-box] [&_*::before]:[box-sizing:border-box] [&_*::after]:[box-sizing:border-box] [display:flex] [width:100%] [height:100vh] [min-height:0] [overflow:hidden] [background-color:var(--ms-bg)] [color:var(--ms-text-main)] [font-family:var(--ms-font)] [font-size:var(--ms-text-base)] [line-height:1.45] [-webkit-font-smoothing:antialiased] [&_button]:[font:inherit] [&_input]:[font:inherit] [&_select]:[font:inherit] [&_textarea]:[font:inherit] motion-reduce:[&_*]:[transition:none!important] motion-reduce:[&_*]:[animation:none!important] motion-reduce:[&_*]:[scroll-behavior:auto!important] motion-reduce:[&_*::before]:[transition:none!important] motion-reduce:[&_*::before]:[animation:none!important] motion-reduce:[&_*::before]:[scroll-behavior:auto!important] motion-reduce:[&_*::after]:[transition:none!important] motion-reduce:[&_*::after]:[animation:none!important] motion-reduce:[&_*::after]:[scroll-behavior:auto!important] max-[860px]:[flex-direction:column]">
       <DashboardSidebar activeNav={activeNav} onNavigate={navigateTo} />
-      <div className="ms-content-wrapper">
+      <div className="ms-content-wrapper [flex:1] [display:flex] [flex-direction:column] [min-width:0] [min-height:0] [height:100vh]">
         <DashboardTopbar
           activePage={PAGE_META[activeNav].title}
           query={query}
@@ -396,7 +395,7 @@ export default function HomePage() {
           onJoinMeeting={handleJoinMeeting}
         />
         <main
-          className={`ms-main ms-main--${activeNav}${activeNav === "support" ? " ms-main--support" : ""}`}
+          className={`ms-main ms-main--${activeNav}${activeNav === "support" ? " ms-main--support" : ""} [flex:1] [max-width:1360px] [width:100%] [min-height:0] [overflow-y:auto] [overscroll-behavior:contain] [margin:0_auto] [&.ms-main--support]:[display:flex] [&.ms-main--support]:[flex-direction:column] max-[860px]:[&.ms-main--support]:[display:block] [&.ms-main--home]:[padding:24px_32px_32px] [&.ms-main--meetings]:[padding:16px_16px_24px] [&.ms-main--schedule]:[padding:12px_20px_24px] [&.ms-main--contacts]:[padding:24px_28px_32px] [&.ms-main--library]:[padding:20px_28px_32px] [&.ms-main--support]:[padding:24px_28px_32px] [&.ms-main--insights]:[padding:12px_24px_28px] [&.ms-main--spaces]:[padding:16px_24px_32px] [&.ms-main--notes]:[padding:20px_28px_36px] [&.ms-main--settings]:[display:flex] [&.ms-main--settings]:[flex-direction:column] [&.ms-main--settings]:[padding:24px_32px_24px] max-[860px]:[&.ms-main--home]:[padding:20px_16px_90px] max-[860px]:[&.ms-main--meetings]:[padding:8px_8px_90px] max-[860px]:[&.ms-main--schedule]:[padding:10px_12px_90px] max-[860px]:[&.ms-main--contacts]:[padding:18px_16px_90px] max-[860px]:[&.ms-main--library]:[padding:16px_18px_90px] max-[860px]:[&.ms-main--support]:[padding:18px_18px_90px] max-[860px]:[&.ms-main--insights]:[padding:12px_18px_90px] max-[860px]:[&.ms-main--spaces]:[padding:14px_18px_90px] max-[860px]:[&.ms-main--notes]:[padding:16px_16px_90px] max-[860px]:[&.ms-main--settings]:[padding:18px_20px_90px]`}
         >
           <PageHeader
             activeNav={activeNav}
@@ -404,7 +403,7 @@ export default function HomePage() {
             onResetQuery={() => setQuery("")}
           />
           {copyError && (
-            <p className="ms-filter-badge" role="status">
+            <p className="ms-filter-badge [display:inline-flex] [align-items:center] [gap:8px] [background:var(--ms-primary-soft)] [color:var(--ms-primary-text)] [border:1px_solid_rgba(var(--ms-primary-rgb),_0.2)] [padding:6px_14px] [border-radius:999px] [font-size:0.82rem]" role="status">
               {copyError}
             </p>
           )}
@@ -451,33 +450,33 @@ export default function HomePage() {
           {activeNav === "library" && <LibraryTab query={query} />}
           {activeNav === "support" && <SupportTab />}
           {activeNav === "insights" && (
-            <section className="wk" aria-label="insights workspace">
+            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="insights workspace">
               <InsightsWorkspace />
             </section>
           )}
           {activeNav === "spaces" && (
-            <section className="wk" aria-label="spaces workspace">
+            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="spaces workspace">
               <SpacesWorkspace onOpenRoom={(roomId) => openRoom(roomId)} />
             </section>
           )}
           {activeNav === "notes" && (
-            <section className="wk" aria-label="notes workspace">
+            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="notes workspace">
               <NotesWorkspace />
             </section>
           )}
           {activeNav === "settings" && (
-            <section className="wk" aria-label="settings workspace">
+            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="settings workspace">
               <SettingsWorkspace />
             </section>
           )}
         </main>
         {/* 
-        <footer className="ms-security-footer">
-          <div className="ms-security-banner">
-            <div className="ms-security-banner__icon">
+        <footer className="ms-security-footer [padding:0_32px_16px]">
+          <div className="ms-security-banner [display:flex] [align-items:flex-start] [gap:14px] [background:var(--ms-surface-alt)] [border:1px_solid_var(--ms-border)] [border-radius:var(--ms-radius-md)] [padding:16px_18px] [.ms-security-footer_&]:[padding:10px_14px]">
+            <div className="ms-security-banner__icon [width:36px] [height:36px] [border-radius:8px] [background:var(--ms-surface-hover)] [color:var(--ms-text-main)] [display:grid] [place-items:center] [flex-shrink:0]">
               <Icon name="shield" size={20} />
             </div>
-            <div className="ms-security-banner__text">
+            <div className="ms-security-banner__text [font-size:0.8rem] [display:flex] [flex-direction:column] [gap:2px] [&_strong]:[color:var(--ms-text-main)] [&_span]:[color:var(--ms-text-muted)]">
               <strong>Encrypted in transit</strong>
               <span>Video and audio are encrypted during transmission.</span>
             </div>

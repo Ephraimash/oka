@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { io, Socket } from "socket.io-client";
-import "../styles/2p.css";
 import Header from "../../components/header";
 import { Icon } from "../../components/svgIcons";
 import InNotes from "../../components/QuickNotes";
@@ -638,7 +637,7 @@ export default function MeetingRoom() {
     : `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomId)}`;
 
   return (
-    <div className="p2p" onMouseMove={handleMouseMove}>
+    <div className="p2p flex h-screen w-full flex-col overflow-hidden bg-[#151d19] text-[#e8efeb] [box-sizing:border-box] [margin:0] [padding:0] [&_*]:[box-sizing:border-box] [&_*]:[margin:0] [&_*]:[padding:0]" onMouseMove={handleMouseMove}>
       <Header
         statusText={statusText}
         connectionState={
@@ -656,7 +655,7 @@ export default function MeetingRoom() {
 
       {/* Signaling Error Toast */}
       {signalError && (
-        <div className="signal-error-toast" role="alert">
+        <div className="signal-error-toast [position:absolute] [top:72px] [left:50%] [transform:translateX(-50%)] [background:rgba(231,_76,_60,_0.92)] [backdrop-filter:blur(8px)] [color:#ffffff] [padding:8px_18px] [border-radius:8px] [font-size:0.875rem] [font-weight:500] [z-index:50] [box-shadow:0_6px_16px_rgba(0,_0,_0,_0.3)] [display:flex] [align-items:center] [gap:8px] [animation:slideDown_0.25s_ease]" role="alert">
           <Icon name="life-ring" size={16} />
           <span>{signalError}</span>
         </div>
@@ -664,15 +663,15 @@ export default function MeetingRoom() {
 
       {/* Call Ended Modal */}
       {callEnded && (
-        <div className="call-ended-overlay">
-          <h2 className="call-ended-title">Call Ended</h2>
-          <p className="call-ended-desc">
+        <div className="call-ended-overlay [position:absolute] [inset:0] [background:rgba(10,_10,_12,_0.92)] [backdrop-filter:blur(14px)] [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:20px] [z-index:100] [color:#ffffff]">
+          <h2 className="call-ended-title [font-size:1.6rem] [font-weight:800] [letter-spacing:-0.02em]">Call Ended</h2>
+          <p className="call-ended-desc [font-size:0.9rem] [color:var(--text-muted)]">
             You have disconnected from meeting room {roomId}.
           </p>
-          <div className="call-ended-actions">
+          <div className="call-ended-actions [display:flex] [gap:12px]">
             <button
               type="button"
-              className="call-ended-btn"
+              className="call-ended-btn [background:var(--accent-color)] [border:none] [color:#ffffff] [padding:10px_22px] [border-radius:8px] [font-size:0.9rem] [font-weight:600] [cursor:pointer] [text-decoration:none] [display:inline-flex] [align-items:center] [gap:8px] [transition:all_0.15s_ease] [&:hover]:[background:var(--accent-hover)]"
               onClick={() => window.location.reload()}
             >
               <Icon name="video" size={16} />
@@ -680,7 +679,7 @@ export default function MeetingRoom() {
             </button>
             <button
               type="button"
-              className="call-ended-btn call-ended-btn--secondary"
+              className="call-ended-btn call-ended-btn--secondary [background:var(--accent-color)] [border:none] [color:#ffffff] [padding:10px_22px] [border-radius:8px] [font-size:0.9rem] [font-weight:600] [cursor:pointer] [text-decoration:none] [display:inline-flex] [align-items:center] [gap:8px] [transition:all_0.15s_ease] [&:hover]:[background:var(--accent-hover)] [background:rgba(255,_255,_255,_0.1)] [&:hover]:[background:rgba(255,_255,_255,_0.2)]"
               onClick={() => navigate("/home")}
             >
               <Icon name="home" size={16} />
@@ -690,7 +689,7 @@ export default function MeetingRoom() {
         </div>
       )}
 
-      <div className="callBody">
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         {isNotesOpen && (
           <InNotes
             roomId={roomId}
@@ -700,28 +699,28 @@ export default function MeetingRoom() {
           />
         )}
         {/* GUEST (Main View) */}
-        <section className="guest">
+        <section className="guest [position:absolute] [width:100%] [height:100%] [top:0] [left:0] [background:#000] [display:flex] [justify-content:center] [align-items:center] [z-index:1]">
           {/* Active Remote Video Stream */}
           <video
             ref={remoteVideoRef}
             autoPlay
             playsInline
-            className="remote-video"
+            className="remote-video [width:100%] [height:100%] [object-fit:cover] [background:#000] [display:block]"
             style={{ display: hasRemoteStream ? "block" : "none" }}
           />
 
           {/* Fallback / Waiting state when remote user has not joined */}
           {!hasRemoteStream && (
-            <div className="waiting-overlay">
-              <div className="waiting-pulse">
+            <div className="waiting-overlay [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:16px] [text-align:center] [padding:36px_28px] [max-width:440px] [width:90%] [background:rgba(24,_24,_27,_0.85)] [backdrop-filter:blur(20px)] [border:1px_solid_rgba(255,_255,_255,_0.12)] [border-radius:var(--radius)] [color:#ffffff] [box-shadow:0_12px_36px_rgba(0,_0,_0,_0.6)] [z-index:2]">
+              <div className="waiting-pulse [width:68px] [height:68px] [border-radius:50%] [background:rgba(var(--accent-rgb),_0.15)] [display:grid] [place-items:center] [color:var(--accent-color)] [animation:waitingPulseAnim_2.2s_infinite_ease-in-out]">
                 <Icon name="video" size={32} />
               </div>
-              <h3 className="waiting-title">Waiting for Partner to Join</h3>
-              <p className="waiting-desc">
+              <h3 className="waiting-title [font-size:1.25rem] [font-weight:700] [margin:0] [color:#ffffff]">Waiting for Partner to Join</h3>
+              <p className="waiting-desc [font-size:0.875rem] [color:var(--text-muted)] [line-height:1.45] [margin:0]">
                 Share this invite link with another participant to start your
                 encrypted peer-to-peer video call.
               </p>
-              <div className="waiting-code-box">
+              <div className="waiting-code-box [display:flex] [width:100%] [min-width:0] [align-items:center] [gap:10px] [background:rgba(0,_0,_0,_0.5)] [border:1px_solid_rgba(255,_255,_255,_0.15)] [border-radius:8px] [padding:8px_14px] [font-family:monospace] [font-size:0.95rem] [color:var(--accent-color)] [&_span]:[min-width:0] [&_span]:[overflow-wrap:anywhere] [&_span]:[text-align:left]">
                 <span>{inviteUrl}</span>
               </div>
               <div>
@@ -732,7 +731,7 @@ export default function MeetingRoom() {
 
           {/* Guest Name Tag */}
           {hasRemoteStream && (
-            <div className="name-tag">
+            <div className="name-tag [position:absolute] [bottom:8px] [left:8px] [background:rgba(0,_0,_0,_0.7)] [backdrop-filter:blur(4px)] [padding:4px_10px] [border-radius:6px] [font-size:12px] [display:flex] [align-items:center] [gap:6px] [z-index:5] max-[768px]:[font-size:11px] max-[768px]:[padding:3px_8px]">
               <span>{remotePeerName}</span>
               <span
                 style={{
@@ -748,37 +747,37 @@ export default function MeetingRoom() {
         </section>
 
         {/* USER (Picture-in-Picture) */}
-        <section className={`user ${showControls ? "" : "hide-ui"}`}>
+        <section className={`user ${showControls ? "" : "hide-ui"} [position:absolute] [width:var(--pip-width)] [max-width:280px] [aspect-ratio:16_/_9] [bottom:20px] [right:24px] [border-radius:var(--radius)] [overflow:hidden] [box-shadow:0_8px_24px_rgba(0,_0,_0,_0.6)] [border:2px_solid_rgba(255,_255,_255,_0.1)] [z-index:10] [transition:opacity_0.3s_ease] [cursor:grab] [display:flex] [justify-content:center] [align-items:center] [background:#1a1a1a] [&:active]:[cursor:grabbing] [&.hide-ui]:[opacity:0.8] max-[768px]:[top:16px] max-[768px]:[right:16px] max-[768px]:[bottom:auto] max-[768px]:[max-width:140px]`}>
           {isCamOff ? (
-            <div className="avatar-fallback">YOU</div>
+            <div className="avatar-fallback [width:64px] [height:64px] [border-radius:50%] [background:var(--accent-color)] [color:white] [display:flex] [justify-content:center] [align-items:center] [font-size:20px] [font-weight:bold] [letter-spacing:2px] max-[768px]:[width:40px] max-[768px]:[height:40px] max-[768px]:[font-size:14px]">YOU</div>
           ) : (
             <video
               ref={localVideoRef}
               autoPlay
               playsInline
               muted
-              className="local-video"
+              className="local-video [width:100%] [height:100%] [object-fit:cover] [background:#1a1a1a] [transform:scaleX(-1)] [display:block]"
             />
           )}
 
-          <div className="name-tag">
+          <div className="name-tag [position:absolute] [bottom:8px] [left:8px] [background:rgba(0,_0,_0,_0.7)] [backdrop-filter:blur(4px)] [padding:4px_10px] [border-radius:6px] [font-size:12px] [display:flex] [align-items:center] [gap:6px] [z-index:5] max-[768px]:[font-size:11px] max-[768px]:[padding:3px_8px]">
             <span>You ({displayName})</span>
             {isMuted && (
-              <Icon name="mic-off" size={14} className="status-icon" />
+              <Icon name="mic-off" size={14} className="status-icon [color:var(--danger-color)]" />
             )}
             {isSharing && (
-              <Icon name="desktop" size={14} className="status-icon" />
+              <Icon name="desktop" size={14} className="status-icon [color:var(--danger-color)]" />
             )}
           </div>
         </section>
 
         {/* BOTTOM CONTROL BAR */}
         <footer
-          className={`control-bar ${showControls ? "visible" : "hidden"}`}
+          className={`control-bar ${showControls ? "visible" : "hidden"} [position:absolute] [bottom:16px] [left:50%] [transform:translateX(-50%)] [height:52px] [background:rgba(30,_30,_30,_0.85)] [backdrop-filter:blur(16px)] [border-radius:26px] [display:flex] [justify-content:space-between] [align-items:center] [padding:0_16px] [width:min(440px,_calc(100vw_-_32px))] [min-width:320px] [max-width:520px] [z-index:20] [border:1px_solid_rgba(255,_255,_255,_0.1)] [box-shadow:0_6px_20px_rgba(0,_0,_0,_0.5)] [transition:opacity_0.4s_ease,_transform_0.4s_ease] [&.hidden]:[opacity:0] [&.hidden]:[transform:translate(-50%,_16px)] [&.hidden]:[pointer-events:none] [&.visible]:[opacity:1] [&.visible]:[transform:translate(-50%,_0)] max-[768px]:[height:48px] max-[768px]:[bottom:12px] max-[768px]:[padding:0_10px] max-[768px]:[width:min(360px,_calc(100vw_-_24px))] max-[768px]:[min-width:280px] max-[768px]:[border-radius:24px]`}
         >
-          <div className="control-group">
+          <div className="control-group [display:flex] [gap:12px] max-[768px]:[gap:10px]">
             <button
-              className={`control-btn ${isMuted ? "active" : ""}`}
+              className={`control-btn ${isMuted ? "active" : ""} [width:38px] [height:38px] [border-radius:50%] [border:none] [background:rgba(255,_255,_255,_0.1)] [color:white] [cursor:pointer] [display:flex] [justify-content:center] [align-items:center] [transition:background_0.2s,_transform_0.1s] [&:hover]:[background:rgba(255,_255,_255,_0.2)] [&:active]:[transform:scale(0.95)] [&:focus-visible]:[outline:2px_solid_var(--accent-color)] [&:focus-visible]:[outline-offset:2px] [&.active]:[background:rgba(var(--accent-rgb),_0.28)] [&.active]:[box-shadow:inset_0_0_0_1px_rgba(var(--accent-rgb),_0.56)] [&.active]:[color:white] [&.hangup]:[background:var(--danger-color)] [&.hangup]:[width:44px] [&.hangup]:[border-radius:22px] [&.hangup:hover]:[background:#c0392b] max-[768px]:[width:34px] max-[768px]:[height:34px] max-[768px]:[&.hangup]:[width:40px]`}
               onClick={toggleMute}
               aria-label={isMuted ? "Unmute Microphone" : "Mute Microphone"}
               aria-pressed={isMuted}
@@ -788,7 +787,7 @@ export default function MeetingRoom() {
             </button>
 
             <button
-              className={`control-btn ${isCamOff ? "active" : ""}`}
+              className={`control-btn ${isCamOff ? "active" : ""} [width:38px] [height:38px] [border-radius:50%] [border:none] [background:rgba(255,_255,_255,_0.1)] [color:white] [cursor:pointer] [display:flex] [justify-content:center] [align-items:center] [transition:background_0.2s,_transform_0.1s] [&:hover]:[background:rgba(255,_255,_255,_0.2)] [&:active]:[transform:scale(0.95)] [&:focus-visible]:[outline:2px_solid_var(--accent-color)] [&:focus-visible]:[outline-offset:2px] [&.active]:[background:rgba(var(--accent-rgb),_0.28)] [&.active]:[box-shadow:inset_0_0_0_1px_rgba(var(--accent-rgb),_0.56)] [&.active]:[color:white] [&.hangup]:[background:var(--danger-color)] [&.hangup]:[width:44px] [&.hangup]:[border-radius:22px] [&.hangup:hover]:[background:#c0392b] max-[768px]:[width:34px] max-[768px]:[height:34px] max-[768px]:[&.hangup]:[width:40px]`}
               onClick={toggleCamera}
               aria-label={isCamOff ? "Turn Camera On" : "Turn Camera Off"}
               aria-pressed={isCamOff}
@@ -799,9 +798,9 @@ export default function MeetingRoom() {
             </button>
           </div>
 
-          <div className="control-group center-group">
+          <div className="control-group center-group [display:flex] [gap:12px] max-[768px]:[gap:10px] [position:absolute] [left:50%] [transform:translateX(-50%)] max-[768px]:[gap:8px]">
             <button
-              className={`control-btn ${isSharing ? "active" : ""}`}
+              className={`control-btn ${isSharing ? "active" : ""} [width:38px] [height:38px] [border-radius:50%] [border:none] [background:rgba(255,_255,_255,_0.1)] [color:white] [cursor:pointer] [display:flex] [justify-content:center] [align-items:center] [transition:background_0.2s,_transform_0.1s] [&:hover]:[background:rgba(255,_255,_255,_0.2)] [&:active]:[transform:scale(0.95)] [&:focus-visible]:[outline:2px_solid_var(--accent-color)] [&:focus-visible]:[outline-offset:2px] [&.active]:[background:rgba(var(--accent-rgb),_0.28)] [&.active]:[box-shadow:inset_0_0_0_1px_rgba(var(--accent-rgb),_0.56)] [&.active]:[color:white] [&.hangup]:[background:var(--danger-color)] [&.hangup]:[width:44px] [&.hangup]:[border-radius:22px] [&.hangup:hover]:[background:#c0392b] max-[768px]:[width:34px] max-[768px]:[height:34px] max-[768px]:[&.hangup]:[width:40px]`}
               onClick={toggleScreenShare}
               aria-label="Toggle Screen Share"
               aria-pressed={isSharing}
@@ -812,7 +811,7 @@ export default function MeetingRoom() {
 
             <button
               type="button"
-              className="control-btn"
+              className="control-btn [width:38px] [height:38px] [border-radius:50%] [border:none] [background:rgba(255,_255,_255,_0.1)] [color:white] [cursor:pointer] [display:flex] [justify-content:center] [align-items:center] [transition:background_0.2s,_transform_0.1s] [&:hover]:[background:rgba(255,_255,_255,_0.2)] [&:active]:[transform:scale(0.95)] [&:focus-visible]:[outline:2px_solid_var(--accent-color)] [&:focus-visible]:[outline-offset:2px] [&.active]:[background:rgba(var(--accent-rgb),_0.28)] [&.active]:[box-shadow:inset_0_0_0_1px_rgba(var(--accent-rgb),_0.56)] [&.active]:[color:white] [&.hangup]:[background:var(--danger-color)] [&.hangup]:[width:44px] [&.hangup]:[border-radius:22px] [&.hangup:hover]:[background:#c0392b] max-[768px]:[width:34px] max-[768px]:[height:34px] max-[768px]:[&.hangup]:[width:40px]"
               onClick={handleCopyInvite}
               aria-label={copied ? "Invite link copied" : "Copy invite link"}
               title={copied ? "Invite link copied" : "Copy invite link"}
@@ -820,7 +819,7 @@ export default function MeetingRoom() {
               <Icon name={copied ? "check" : "copy"} size={19} />
             </button>
             <button
-              className={`control-btn ${isNotesOpen ? "active" : ""}`}
+              className={`control-btn ${isNotesOpen ? "active" : ""} [width:38px] [height:38px] [border-radius:50%] [border:none] [background:rgba(255,_255,_255,_0.1)] [color:white] [cursor:pointer] [display:flex] [justify-content:center] [align-items:center] [transition:background_0.2s,_transform_0.1s] [&:hover]:[background:rgba(255,_255,_255,_0.2)] [&:active]:[transform:scale(0.95)] [&:focus-visible]:[outline:2px_solid_var(--accent-color)] [&:focus-visible]:[outline-offset:2px] [&.active]:[background:rgba(var(--accent-rgb),_0.28)] [&.active]:[box-shadow:inset_0_0_0_1px_rgba(var(--accent-rgb),_0.56)] [&.active]:[color:white] [&.hangup]:[background:var(--danger-color)] [&.hangup]:[width:44px] [&.hangup]:[border-radius:22px] [&.hangup:hover]:[background:#c0392b] max-[768px]:[width:34px] max-[768px]:[height:34px] max-[768px]:[&.hangup]:[width:40px]`}
               onClick={() => setIsNotesOpen((open) => !open)}
               aria-label={
                 isNotesOpen ? "Close quick notes" : "Open quick notes"
@@ -832,9 +831,9 @@ export default function MeetingRoom() {
             </button>
           </div>
 
-          <div className="control-group right-group">
+          <div className="control-group right-group [display:flex] [gap:12px] max-[768px]:[gap:10px] [margin-left:28px] max-[768px]:[margin-left:22px]">
             <button
-              className="control-btn hangup"
+              className="control-btn hangup [width:38px] [height:38px] [border-radius:50%] [border:none] [background:rgba(255,_255,_255,_0.1)] [color:white] [cursor:pointer] [display:flex] [justify-content:center] [align-items:center] [transition:background_0.2s,_transform_0.1s] [&:hover]:[background:rgba(255,_255,_255,_0.2)] [&:active]:[transform:scale(0.95)] [&:focus-visible]:[outline:2px_solid_var(--accent-color)] [&:focus-visible]:[outline-offset:2px] [&.active]:[background:rgba(var(--accent-rgb),_0.28)] [&.active]:[box-shadow:inset_0_0_0_1px_rgba(var(--accent-rgb),_0.56)] [&.active]:[color:white] [&.hangup]:[background:var(--danger-color)] [&.hangup]:[width:44px] [&.hangup]:[border-radius:22px] [&.hangup:hover]:[background:#c0392b] max-[768px]:[width:34px] max-[768px]:[height:34px] max-[768px]:[&.hangup]:[width:40px]"
               onClick={handleHangup}
               aria-label="Hang Up"
               title="Leave Call"

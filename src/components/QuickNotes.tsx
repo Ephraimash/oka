@@ -247,7 +247,7 @@ export default function InNotes({
   const audioFilename = `oka-${roomId.replace(/[^a-z0-9-_]/gi, "-") || "meeting"}.${audioExtension}`;
 
   return (
-    <aside className="call-notes" aria-label="Private meeting notes">
+    <aside className="call-notes max-[420px]:[top:12px] max-[420px]:[right:12px] max-[420px]:[width:calc(100vw_-_24px)] max-[420px]:[padding:13px!important] [position:absolute] [z-index:20] [top:20px] [right:20px] [width:min(400px,_calc(100vw_-_32px))] [max-height:calc(100vh_-_50px)] [display:flex] [flex-direction:column] [padding:6px!important] [border:1px_solid_rgba(255,_255,_255,_0.1)] [border-radius:16px] [background:#1a221f] [color:#eef4f1] [box-shadow:0_24px_48px_rgba(0,_0,_0,_0.4),_0_0_0_1px_rgba(255,_255,_255,_0.05)] [backdrop-filter:blur(24px)] [&_>_header]:[display:flex] [&_>_header]:[align-items:center] [&_>_header]:[justify-content:space-between] [&_>_header]:[margin-bottom:16px] [&_>_header_strong]:[font-size:0.95rem] [&_>_header_strong]:[font-weight:600] [&_>_header_strong]:[letter-spacing:0.02em] [&_>_header_button]:[display:grid] [&_>_header_button]:[width:28px] [&_>_header_button]:[height:28px] [&_>_header_button]:[place-items:center] [&_>_header_button]:[border:0] [&_>_header_button]:[border-radius:8px] [&_>_header_button]:[background:rgba(255,_255,_255,_0.06)] [&_>_header_button]:[color:rgba(255,_255,_255,_0.7)] [&_>_header_button]:[font-size:1.2rem] [&_>_header_button]:[cursor:pointer] [&_>_header_button]:[transition:all_0.15s_ease] [&_>_header_button:hover]:[background:rgba(255,_255,_255,_0.12)] [&_>_header_button:hover]:[color:#fff] [&_textarea]:[width:100%] [&_textarea]:[min-height:220px] [&_textarea]:[padding:14px] [&_textarea]:[border:1px_solid_rgba(255,_255,_255,_0.08)] [&_textarea]:[border-radius:12px] [&_textarea]:[background:rgba(0,_0,_0,_0.2)] [&_textarea]:[color:inherit] [&_textarea]:[font:inherit] [&_textarea]:[font-size:0.88rem] [&_textarea]:[line-height:1.6] [&_textarea]:[resize:vertical] [&_textarea]:[outline:none] [&_textarea]:[transition:border-color_0.15s_ease,_background_0.15s_ease] [&_textarea::placeholder]:[color:rgba(226,_235,_230,_0.35)] [&_textarea:focus-visible]:[border-color:rgba(143,_185,_168,_0.4)] [&_textarea:focus-visible]:[background:rgba(0,_0,_0,_0.3)] [&_textarea]:[max-height:320px]" aria-label="Private meeting notes">
       <header>
         <strong>Quick notes</strong>
         <button type="button" onClick={onClose} aria-label="Close notes">
@@ -263,13 +263,13 @@ export default function InNotes({
         onChange={(event) => onChange(event.target.value)}
       />
 
-      {interim && <div className="notes-interim">{interim}</div>}
-      {error && <div className="notes-error">{error}</div>}
+      {interim && <div className="notes-interim [margin-top:8px] [padding:8px_10px] [border-radius:8px] [background:rgba(255,_255,_255,_0.06)] [color:#c9d6cf] [font-size:0.78rem] [line-height:1.45]">{interim}</div>}
+      {error && <div className="notes-error [margin:8px_0_0] [color:#f0aaa3] [font-size:0.76rem] [line-height:1.4]">{error}</div>}
 
-      <div className="notes-footer">
+      <div className="notes-footer [display:flex] [align-items:center] [justify-content:flex-start] [gap:10px] [padding:0!important] [margin:10px_0!important] [color:#c0cbc4] [font-size:0.75rem] [&_>_span]:[display:flex] [&_>_span]:[align-items:center] [&_>_span]:[gap:6px] [&_small]:[color:#b8c5bd]">
         <button
           type="button"
-          className={`notes-mic-btn ${isListening ? "listening" : ""}`}
+          className={`notes-mic-btn ${isListening ? "listening" : ""} [&:focus-visible]:[outline:2px_solid_rgba(255,_255,_255,_0.6)] [&:focus-visible]:[outline-offset:2px] [&:disabled]:[opacity:0.5] [&:disabled]:[cursor:not-allowed] motion-reduce:[&.listening]:[animation:none] [display:inline-flex] [align-items:center] [justify-content:center] [width:32px] [height:32px] [border-radius:50%] [border:1px_solid_rgba(255,_255,_255,_0.12)] [background:rgba(255,_255,_255,_0.05)] [color:#fff] [cursor:pointer] [transition:all_0.2s_cubic-bezier(0.2,_0.8,_0.2,_1)] [&:hover:not(:disabled)]:[background:rgba(255,_255,_255,_0.12)] [&:hover:not(:disabled)]:[border-color:rgba(255,_255,_255,_0.2)] [&.listening]:[background:#d88e87] [&.listening]:[border-color:#e2aca6] [&.listening]:[animation:pulse-mic_1.5s_infinite] [.p2p_&]:[width:auto] [.p2p_&]:[min-width:88px] [.p2p_&]:[height:34px] [.p2p_&]:[flex:0_0_auto] [.p2p_&]:[gap:7px] [.p2p_&]:[padding:0_12px!important] [.p2p_&]:[border-radius:999px] [.p2p_&]:[background:rgba(255,_255,_255,_0.05)] [.p2p_&]:[font:inherit] [.p2p_&]:[font-size:0.75rem] [.p2p_&]:[font-weight:600] [.p2p_&:focus-visible]:[outline:none] [.p2p_&:focus-visible]:[background:rgba(255,_255,_255,_0.16)] [.p2p_&:focus-visible]:[border-color:rgba(255,_255,_255,_0.34)] [.p2p_&.listening]:[background:var(--ms-danger)] [.p2p_&.listening]:[border-color:var(--ms-danger)]`}
           onClick={toggleMic}
           disabled={isAudioRecording}
           aria-label={
@@ -284,16 +284,16 @@ export default function InNotes({
         <small>Saved on this device · only visible to you</small>
       </div>
 
-      <section className="notes-audio" aria-label="Audio recording">
-        <div className="notes-audio__header">
-          <div className="notes-audio__copy">
+      <section className="notes-audio max-[420px]:[padding:10px] [margin-top:16px] [padding:14px!important] [border-radius:12px] [background:rgba(255,_255,_255,_0.03)] [border:1px_solid_rgba(255,_255,_255,_0.06)]" aria-label="Audio recording">
+        <div className="notes-audio__header [display:flex] [align-items:center] [justify-content:space-between] [gap:12px]">
+          <div className="notes-audio__copy [&_strong]:[display:block] [&_strong]:[font-size:0.8rem] [&_strong]:[font-weight:500] [&_strong]:[color:#eef4f1] [&_strong]:[margin-bottom:2px] [&_small]:[display:block] [&_small]:[font-size:0.72rem] [&_small]:[color:#b8c5bd]">
             <strong>Audio recording</strong>
             <small>Record a clip to play back or download.</small>
           </div>
           {isAudioRecording ? (
             <button
               type="button"
-              className="notes-audio__button is-recording"
+              className="notes-audio__button is-recording [display:inline-flex] [align-items:center] [gap:6px] [height:32px] [padding:0_12px!important] [border:1px_solid_rgba(255,_255,_255,_0.12)] [border-radius:8px] [background:rgba(255,_255,_255,_0.05)] [color:#eef4f1] [font:inherit] [font-size:0.75rem] [font-weight:500] [cursor:pointer] [transition:all_0.15s_ease] [&:hover:not(:disabled)]:[background:rgba(255,_255,_255,_0.1)] [&:hover:not(:disabled)]:[border-color:rgba(255,_255,_255,_0.2)] [&.is-recording]:[background:rgba(216,_142,_135,_0.15)] [&.is-recording]:[border-color:rgba(216,_142,_135,_0.3)] [&.is-recording]:[color:#e2aca6]"
               onClick={stopAudioRecording}
             >
               <Icon name="mic-off" size={15} />
@@ -302,7 +302,7 @@ export default function InNotes({
           ) : (
             <button
               type="button"
-              className="notes-audio__button"
+              className="notes-audio__button [display:inline-flex] [align-items:center] [gap:6px] [height:32px] [padding:0_12px!important] [border:1px_solid_rgba(255,_255,_255,_0.12)] [border-radius:8px] [background:rgba(255,_255,_255,_0.05)] [color:#eef4f1] [font:inherit] [font-size:0.75rem] [font-weight:500] [cursor:pointer] [transition:all_0.15s_ease] [&:hover:not(:disabled)]:[background:rgba(255,_255,_255,_0.1)] [&:hover:not(:disabled)]:[border-color:rgba(255,_255,_255,_0.2)] [&.is-recording]:[background:rgba(216,_142,_135,_0.15)] [&.is-recording]:[border-color:rgba(216,_142,_135,_0.3)] [&.is-recording]:[color:#e2aca6]"
               onClick={startAudioRecording}
               disabled={isListening}
             >

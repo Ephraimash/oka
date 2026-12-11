@@ -94,8 +94,8 @@ export default function SettingsWorkspace() {
 
   return (
     <>
-      <div className="wk--set">
-        <article className="wk__card wk__settings">
+      <div className="wk--set [width:100%] [max-width:760px] [display:flex] [flex-direction:column] [justify-content:center] [align-items:center]">
+        <article className="wk__card wk__settings [border:1px_solid_var(--ms-border)] [border-radius:var(--ms-radius-lg)] [background:var(--ms-surface)] [box-shadow:var(--ms-shadow-sm)] [padding:clamp(18px,_2.2vw,_26px)] [&_select]:[min-width:170px] [&_select]:[height:38px] [&_select]:[padding:0_10px] [&_select]:[border:1px_solid_var(--ms-border-strong)] [&_select]:[border-radius:var(--ms-radius-sm)] [&_select]:[background:var(--ms-surface)] [&_select]:[color:var(--ms-text-main)] [&_select]:[font:inherit] [&_select:focus-visible]:[outline:2px_solid_var(--ms-primary)] [&_select:focus-visible]:[outline-offset:2px] [width:100%] [max-width:800px] [padding:6px_22px] [&_label]:[display:flex] [&_label]:[justify-content:space-between] [&_label]:[align-items:center] [&_label]:[gap:20px] [&_label]:[padding:18px_0] [&_label]:[border-bottom:1px_solid_var(--ms-border)] [&_label:last-child]:[border-bottom:0] [&_label_span]:[display:grid] [&_label_span]:[gap:4px] [&_label_small]:[color:var(--ms-text-muted)] max-[680px]:[&_label]:[align-items:flex-start] max-[680px]:[&_label]:[flex-direction:column] max-[680px]:[&_select]:[width:100%] [&_label]:[min-height:76px] [&_label_strong]:[color:var(--ms-text-main)]">
           <label>
             <span>
               <strong>Appearance</strong>

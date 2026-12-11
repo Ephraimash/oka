@@ -1,62 +1,206 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: var(--ms-font, "Aptos", "Segoe UI", system-ui, sans-serif);
+@import "tailwindcss";
+
+:root {
+  --ms-font: "Aptos", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ms-font-display: "Aptos Display", "Aptos", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ms-text-xs: 12px;
+  --ms-text-sm: 13px;
+  --ms-text-base: 14px;
+  --ms-text-md: 16px;
+  --ms-text-lg: 18px;
+  --ms-text-xl: 24px;
+  --ms-bg: #f4f7f5;
+  --ms-surface: #ffffff;
+  --ms-surface-alt: #eef3f0;
+  --ms-surface-hover: #e5ede8;
+  --ms-text-main: #1d2b26;
+  --ms-text-muted: #52635b;
+  --ms-text-subtle: #697970;
+  --ms-border: #dfe8e2;
+  --ms-border-subtle: #e8efeb;
+  --ms-border-strong: #c7d5cd;
+  --ms-primary: #47796b;
+  --ms-primary-rgb: 71, 121, 107;
+  --ms-primary-text: #356456;
+  --ms-primary-soft: #e7f0eb;
+  --ms-primary-hover: #356456;
+  --ms-emerald: #47796b;
+  --ms-emerald-soft: #e7f0eb;
+  --ms-success-text: #356456;
+  --ms-success-rgb: 71, 121, 107;
+  --ms-danger: #b85f59;
+  --ms-danger-soft: #f7ebe9;
+  --ms-danger-text: #964b45;
+  --ms-danger-rgb: 184, 95, 89;
+  --ms-warning: #99713b;
+  --ms-warning-soft: #f4efe5;
+  --ms-warning-text: #76572f;
+  --ms-warning-rgb: 153, 113, 59;
+  --ms-meter-track: #c7d5cd;
+  --ms-neutral-soft: var(--ms-surface-alt);
+  --ms-radius-sm: 7px;
+  --ms-radius-md: 11px;
+  --ms-radius-lg: 16px;
+  --ms-shadow-sm: 0 2px 8px rgba(29, 55, 45, 0.05);
+  --ms-shadow-md: 0 8px 24px rgba(29, 55, 45, 0.08);
+  --ms-shadow-lg: 0 14px 36px rgba(29, 55, 45, 0.1);
+  --ms-shadow-pop: 0 12px 32px rgba(29, 55, 45, 0.14);
+  --bg-dark: #151d19;
+  --bg-panel: #1d2823;
+  --text-main: #e8efeb;
+  --text-muted: #b2c0b8;
+  --accent-color: var(--ms-primary, #47796b);
+  --accent-rgb: var(--ms-primary-rgb, 71, 121, 107);
+  --accent-hover: var(--ms-primary-hover, #356456);
+  --danger-color: var(--ms-danger, #b85f59);
+  --header-height: 60px;
+  --control-bar-height: 64px;
+  --pip-width: 280px;
+  --radius: 12px;
 }
 
-html,
-body,
-#root,
-.app {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-  -webkit-user-select: none;
-  user-select: none;
+html[data-appearance="dark"] {
+  --ms-bg: #151d19;
+  --ms-surface: #1d2823;
+  --ms-surface-alt: #24312b;
+  --ms-surface-hover: #2b3a32;
+  --ms-text-main: #e8efeb;
+  --ms-text-muted: #b2c0b8;
+  --ms-text-subtle: #9eafa5;
+  --ms-border: #35453c;
+  --ms-border-subtle: #2d3b34;
+  --ms-border-strong: #4b5e53;
+  --ms-primary: #8fb9a8;
+  --ms-primary-rgb: 143, 185, 168;
+  --ms-primary-soft: #293c33;
+  --ms-primary-text: #b9d8ca;
+  --ms-primary-hover: #a3c8b8;
+  --ms-danger: #d88e87;
+  --ms-warning: #cbb58b;
+  --ms-emerald: #8fb9a8;
+  --ms-emerald-soft: #293c33;
+  --ms-success-text: #b9d8ca;
+  --ms-success-rgb: 143, 185, 168;
+  --ms-danger-soft: #3b2e2c;
+  --ms-danger-text: #e2aca6;
+  --ms-danger-rgb: 216, 142, 135;
+  --ms-warning-soft: #39352c;
+  --ms-warning-text: #ddc9a4;
+  --ms-meter-track: #4b5e53;
+  --ms-warning-rgb: 203, 181, 139;
+  color-scheme: dark;
 }
 
-/* Allow text selection in text inputs, textareas, code blocks, notes, and selectable text */
-input,
-textarea,
-[contenteditable="true"],
-.selectable,
-.ms-selectable,
-.ms-searchbar__input {
-  -webkit-user-select: text;
-  user-select: text;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    user-select: none;
+  }
+
+  html {
+    background: var(--ms-bg);
+    font-family: var(--ms-font);
+    font-size: 14px;
+    line-height: 1.45;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--ms-bg);
+    color: var(--ms-text-main);
+    font-family: var(--ms-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .selectable,
+  .ms-selectable,
+  .ms-searchbar__input {
+    user-select: text;
+  }
+
+  img,
+  a,
+  svg {
+    -webkit-user-drag: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ms-border-strong, #d3ddd8) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ms-border-strong, #d3ddd8);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ms-text-subtle, #6f7c77);
+  }
 }
 
-/* Disable ghost drag behaviors for native feel */
-img,
-a,
-svg {
-  -webkit-user-drag: none;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+  }
 }
 
-/* Native-style sleek desktop scrollbars */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--ms-border-strong, #d3ddd8) transparent;
+@keyframes msSpin {
+  to { transform: rotate(360deg); }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+@keyframes pulse-mic {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--ms-danger-rgb), 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(var(--ms-danger-rgb), 0); }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+@keyframes wkc-rise {
+  from { transform: scaleY(0); }
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--ms-border-strong, #d3ddd8);
-  border-radius: 4px;
+@keyframes wkc-fade {
+  from { opacity: 0; }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--ms-text-subtle, #6f7c77);
+@keyframes wk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--ms-danger-rgb), 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(var(--ms-danger-rgb), 0); }
+}
+
+@keyframes waitingPulseAnim {
+  0%, 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(var(--accent-rgb), 0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
