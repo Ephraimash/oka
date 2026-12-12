@@ -172,7 +172,10 @@ export default function DashboardTopbar({
         data-tauri-drag-region
         aria-label="Breadcrumb"
       >
-        <span className="ms-topbar__workspace [color:var(--ms-text-muted)] [font-weight:500]" data-tauri-drag-region>
+        <span
+          className="ms-topbar__workspace [color:var(--ms-text-muted)] [font-weight:500]"
+          data-tauri-drag-region
+        >
           Oka
         </span>
         <span
@@ -197,7 +200,11 @@ export default function DashboardTopbar({
         role="search"
         data-tauri-drag-region="false"
       >
-        <Icon name="search" size={15} className="ms-searchbar__icon [position:absolute] [left:10px] [color:var(--ms-text-subtle)] [pointer-events:none] [transition:color_0.12s_ease] [.ms-searchbar:focus-within_&]:[color:var(--ms-primary-text)]" />
+        <Icon
+          name="search"
+          size={15}
+          className="ms-searchbar__icon [position:absolute] [left:10px] [color:var(--ms-text-subtle)] [pointer-events:none] [transition:color_0.12s_ease] [.ms-searchbar:focus-within_&]:[color:var(--ms-primary-text)]"
+        />
         <input
           ref={searchInputRef}
           type="search"
@@ -222,19 +229,27 @@ export default function DashboardTopbar({
             </svg>
           </button>
         ) : (
-          <kbd className="ms-searchbar__kbd [position:absolute] [right:6px] [padding:1px_6px] [border:1px_solid_var(--ms-border)] [border-radius:4px] [background:var(--ms-surface)] [color:var(--ms-text-muted)] [font-family:inherit] [font-size:var(--ms-text-xs)] [font-weight:500] [line-height:16px] [pointer-events:none] max-[720px]:[display:none]">{IS_MAC ? "⌘K" : "Ctrl K"}</kbd>
+          <kbd className="ms-searchbar__kbd [position:absolute] [right:6px] [padding:1px_6px] [border:1px_solid_var(--ms-border)] [border-radius:4px] [background:var(--ms-surface)] [color:var(--ms-text-muted)] [font-family:inherit] [font-size:var(--ms-text-xs)] [font-weight:500] [line-height:16px] [pointer-events:none] max-[720px]:[display:none]">
+            {IS_MAC ? "⌘K" : "Ctrl K"}
+          </kbd>
         )}
       </div>
 
       {/* Right: status, actions, window controls */}
-      <div className="ms-topbar__right [display:flex] [align-items:stretch] [justify-content:flex-end] [align-self:stretch] [min-width:0]" data-tauri-drag-region>
+      <div
+        className="ms-topbar__right [display:flex] [align-items:stretch] [justify-content:flex-end] [align-self:stretch] [min-width:0]"
+        data-tauri-drag-region
+      >
         {/* Empty spacer between center and controls — keeps the gap draggable */}
         <div
           className="ms-topbar__drag-gap"
           data-tauri-drag-region
           aria-hidden="true"
         />
-        <div className="ms-topbar__actions [display:flex] [align-items:center] [justify-content:flex-end] [gap:6px] [min-width:0] [padding-right:8px] [-webkit-app-region:no-drag] [.ms-topbar.is-inactive_&]:[opacity:0.6] [transition:opacity_0.15s_ease]" data-tauri-drag-region>
+        <div
+          className="ms-topbar__actions [display:flex] [align-items:center] [justify-content:flex-end] [gap:6px] [min-width:0] [padding-right:8px] [-webkit-app-region:no-drag] [.ms-topbar.is-inactive_&]:[opacity:0.6] [transition:opacity_0.15s_ease]"
+          data-tauri-drag-region
+        >
           <button
             type="button"
             className="ms-icon-btn [.ms-topbar_&]:[position:relative] [.ms-topbar_&]:[display:grid] [.ms-topbar_&]:[place-items:center] [.ms-topbar_&]:[flex-shrink:0] [.ms-topbar_&]:[width:var(--tb-control-h)] [.ms-topbar_&]:[height:var(--tb-control-h)] [.ms-topbar_&]:[padding:0] [.ms-topbar_&]:[border:0] [.ms-topbar_&]:[border-radius:var(--ms-radius-sm)] [.ms-topbar_&]:[background:transparent] [.ms-topbar_&]:[color:var(--ms-text-muted)] [.ms-topbar_&]:[cursor:pointer] [.ms-topbar_&:hover]:[background:var(--ms-surface-hover)] [.ms-topbar_&:hover]:[color:var(--ms-text-main)] [.ms-topbar_&:focus-visible]:[outline:2px_solid_var(--ms-primary)] [.ms-topbar_&:focus-visible]:[outline-offset:-2px] [width:32px] [height:32px] [border-radius:var(--ms-radius-sm)] [background:var(--ms-surface)] [border:1px_solid_var(--ms-border)] [color:var(--ms-text-muted)] [display:grid] [place-items:center] [cursor:pointer] [position:relative] [transition:background-color_0.16s_ease,_border-color_0.16s_ease,_color_0.16s_ease,_box-shadow_0.16s_ease,_transform_0.16s_ease] [&:hover]:[background:var(--ms-surface-hover)] [&:hover]:[color:var(--ms-text-main)] [&.is-copied]:[background:var(--ms-emerald-soft)] [&.is-copied]:[color:var(--ms-emerald)] [&.is-copied]:[border-color:transparent] [&:focus-visible]:[outline:2px_solid_var(--ms-primary)] [&:focus-visible]:[outline-offset:1px] [&:active]:[transform:translateY(1px)]"
@@ -242,7 +257,10 @@ export default function DashboardTopbar({
             aria-label="Show keyboard shortcuts"
             onClick={() => setPanel("shortcuts")}
           >
-            <span className="ms-shortcut-glyph [font-size:1rem] [font-weight:600]" aria-hidden="true">
+            <span
+              className="ms-shortcut-glyph [font-size:1rem] [font-weight:600]"
+              aria-hidden="true"
+            >
               {IS_MAC ? "⌘" : "Ctrl"}
             </span>
           </button>
@@ -264,7 +282,10 @@ export default function DashboardTopbar({
           >
             <Icon name="bell" size={17} />
             {unreadNotifications.size > 0 && (
-              <span className="ms-dot-pulse [.ms-topbar_.ms-icon-btn--has-badge_&]:[position:absolute] [.ms-topbar_.ms-icon-btn--has-badge_&]:[top:5px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[right:6px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[width:8px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[height:8px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[border-radius:50%] [.ms-topbar_.ms-icon-btn--has-badge_&]:[background:var(--ms-danger)] [.ms-topbar_.ms-icon-btn--has-badge_&]:[border:2px_solid_var(--ms-surface)] [.ms-topbar_.ms-icon-btn--has-badge_&]:[box-sizing:content-box]" aria-hidden="true" />
+              <span
+                className="ms-dot-pulse [.ms-topbar_.ms-icon-btn--has-badge_&]:[position:absolute] [.ms-topbar_.ms-icon-btn--has-badge_&]:[top:5px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[right:6px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[width:8px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[height:8px] [.ms-topbar_.ms-icon-btn--has-badge_&]:[border-radius:50%] [.ms-topbar_.ms-icon-btn--has-badge_&]:[background:var(--ms-danger)] [.ms-topbar_.ms-icon-btn--has-badge_&]:[border:2px_solid_var(--ms-surface)] [.ms-topbar_.ms-icon-btn--has-badge_&]:[box-sizing:content-box]"
+                aria-hidden="true"
+              />
             )}
           </button>
         </div>
@@ -318,7 +339,9 @@ export default function DashboardTopbar({
                   <article
                     role="listitem"
                     className={
-                      unreadNotifications.has("missed-call") ? "is-unread [.ms-notification-list_article&]:[border-color:var(--ms-border)] [.ms-notification-list_article&]:[background:var(--ms-surface-alt)]" : ""
+                      unreadNotifications.has("missed-call")
+                        ? "is-unread [.ms-notification-list_article&]:[border-color:var(--ms-border)] [.ms-notification-list_article&]:[background:var(--ms-surface-alt)]"
+                        : ""
                     }
                   >
                     <span className="ms-notification-mark [position:relative] [flex:0_0_34px] [width:34px] [height:34px] [display:grid] [place-items:center] [border-radius:10px] [background:var(--ms-primary-soft)] [color:var(--ms-primary-text)]">
@@ -329,7 +352,9 @@ export default function DashboardTopbar({
                             className="ms-notification-unread [position:absolute] [top:-3px] [right:-3px] [width:10px] [height:10px] [border:2px_solid_var(--ms-surface)] [border-radius:50%] [background:var(--ms-danger)] [.ms-notification-list_article.is-unread_&]:[border-color:var(--ms-surface-alt)]"
                             aria-hidden="true"
                           />
-                          <span className="ms-sr-only [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,_0,_0,_0)] [white-space:nowrap] [border:0]">Unread</span>
+                          <span className="ms-sr-only [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,_0,_0,_0)] [white-space:nowrap] [border:0]">
+                            Unread
+                          </span>
                         </>
                       )}
                     </span>
@@ -365,7 +390,9 @@ export default function DashboardTopbar({
                             className="ms-notification-unread [position:absolute] [top:-3px] [right:-3px] [width:10px] [height:10px] [border:2px_solid_var(--ms-surface)] [border-radius:50%] [background:var(--ms-danger)] [.ms-notification-list_article.is-unread_&]:[border-color:var(--ms-surface-alt)]"
                             aria-hidden="true"
                           />
-                          <span className="ms-sr-only [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,_0,_0,_0)] [white-space:nowrap] [border:0]">Unread</span>
+                          <span className="ms-sr-only [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,_0,_0,_0)] [white-space:nowrap] [border:0]">
+                            Unread
+                          </span>
                         </>
                       )}
                     </span>
@@ -401,7 +428,9 @@ export default function DashboardTopbar({
                             className="ms-notification-unread [position:absolute] [top:-3px] [right:-3px] [width:10px] [height:10px] [border:2px_solid_var(--ms-surface)] [border-radius:50%] [background:var(--ms-danger)] [.ms-notification-list_article.is-unread_&]:[border-color:var(--ms-surface-alt)]"
                             aria-hidden="true"
                           />
-                          <span className="ms-sr-only [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,_0,_0,_0)] [white-space:nowrap] [border:0]">Unread</span>
+                          <span className="ms-sr-only [position:absolute] [width:1px] [height:1px] [padding:0] [margin:-1px] [overflow:hidden] [clip:rect(0,_0,_0,_0)] [white-space:nowrap] [border:0]">
+                            Unread
+                          </span>
                         </>
                       )}
                     </span>

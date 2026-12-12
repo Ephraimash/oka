@@ -8,7 +8,13 @@ const MeetingRoom = lazy(() => import("./pages/meeting/MeetingRoom"));
 function App() {
   return (
     <div className="app h-full w-full overflow-hidden overscroll-none select-none">
-      <Suspense fallback={<div className="grid h-full place-items-center bg-[var(--ms-bg)] text-[var(--ms-text-muted)]">Loading…</div>}>
+      <Suspense
+        fallback={
+          <div className="grid h-full place-items-center bg-[var(--ms-bg)] text-[var(--ms-text-muted)]">
+            Loading…
+          </div>
+        }
+      >
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/room" element={<MeetingRoom />} />

@@ -403,7 +403,10 @@ export default function HomePage() {
             onResetQuery={() => setQuery("")}
           />
           {copyError && (
-            <p className="ms-filter-badge [display:inline-flex] [align-items:center] [gap:8px] [background:var(--ms-primary-soft)] [color:var(--ms-primary-text)] [border:1px_solid_rgba(var(--ms-primary-rgb),_0.2)] [padding:6px_14px] [border-radius:999px] [font-size:0.82rem]" role="status">
+            <p
+              className="ms-filter-badge [display:inline-flex] [align-items:center] [gap:8px] [background:var(--ms-primary-soft)] [color:var(--ms-primary-text)] [border:1px_solid_rgba(var(--ms-primary-rgb),_0.2)] [padding:6px_14px] [border-radius:999px] [font-size:0.82rem]"
+              role="status"
+            >
               {copyError}
             </p>
           )}
@@ -450,22 +453,34 @@ export default function HomePage() {
           {activeNav === "library" && <LibraryTab query={query} />}
           {activeNav === "support" && <SupportTab />}
           {activeNav === "insights" && (
-            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="insights workspace">
+            <section
+              className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]"
+              aria-label="insights workspace"
+            >
               <InsightsWorkspace />
             </section>
           )}
           {activeNav === "spaces" && (
-            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="spaces workspace">
+            <section
+              className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]"
+              aria-label="spaces workspace"
+            >
               <SpacesWorkspace onOpenRoom={(roomId) => openRoom(roomId)} />
             </section>
           )}
           {activeNav === "notes" && (
-            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="notes workspace">
+            <section
+              className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]"
+              aria-label="notes workspace"
+            >
               <NotesWorkspace />
             </section>
           )}
           {activeNav === "settings" && (
-            <section className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]" aria-label="settings workspace">
+            <section
+              className="wk [width:min(100%,_1120px)] [margin:0_auto] [color:var(--ms-text-main)] max-[900px]:[padding:16px_12px_28px] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[flex:1] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[display:flex] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[justify-content:center] [.ms-main--settings_>_&[aria-label='settings_workspace']]:[align-items:center] [max-width:1120px]"
+              aria-label="settings workspace"
+            >
               <SettingsWorkspace />
             </section>
           )}

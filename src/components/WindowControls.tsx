@@ -70,7 +70,11 @@ export default function WindowControls() {
             runWindowAction("minimize", () => appWindow.minimize());
         }}
       >
-        <svg className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none" viewBox="0 0 12 12" aria-hidden="true">
+        <svg
+          className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none"
+          viewBox="0 0 12 12"
+          aria-hidden="true"
+        >
           <path d="M2 6h8" />
         </svg>
       </button>
@@ -93,12 +97,20 @@ export default function WindowControls() {
         }}
       >
         {isMaximized ? (
-          <svg className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none" viewBox="0 0 12 12" aria-hidden="true">
+          <svg
+            className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
             <rect x="3.5" y="1.5" width="7" height="7" rx="0.5" />
             <path d="M1.5 3.5v6.5a0.5 0.5 0 0 0 0.5 0.5h6.5" />
           </svg>
         ) : (
-          <svg className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none" viewBox="0 0 12 12" aria-hidden="true">
+          <svg
+            className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
             <rect x="2.5" y="2.5" width="7" height="7" rx="0.5" />
           </svg>
         )}
@@ -115,7 +127,11 @@ export default function WindowControls() {
           }, 500);
         }}
       >
-        <svg className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none" viewBox="0 0 12 12" aria-hidden="true">
+        <svg
+          className="h-[11px] w-[11px] fill-none stroke-current stroke-[1.2] pointer-events-none"
+          viewBox="0 0 12 12"
+          aria-hidden="true"
+        >
           <path d="m3 3 6 6m0-6L3 9" />
         </svg>
       </button>

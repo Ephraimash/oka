@@ -637,7 +637,10 @@ export default function MeetingRoom() {
     : `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomId)}`;
 
   return (
-    <div className="p2p flex h-screen w-full flex-col overflow-hidden bg-[#151d19] text-[#e8efeb] [box-sizing:border-box] [margin:0] [padding:0] [&_*]:[box-sizing:border-box] [&_*]:[margin:0] [&_*]:[padding:0]" onMouseMove={handleMouseMove}>
+    <div
+      className="p2p flex h-screen w-full flex-col overflow-hidden bg-[#151d19] text-[#e8efeb] [box-sizing:border-box] [margin:0] [padding:0] [&_*]:[box-sizing:border-box] [&_*]:[margin:0] [&_*]:[padding:0]"
+      onMouseMove={handleMouseMove}
+    >
       <Header
         statusText={statusText}
         connectionState={
@@ -655,7 +658,10 @@ export default function MeetingRoom() {
 
       {/* Signaling Error Toast */}
       {signalError && (
-        <div className="signal-error-toast [position:absolute] [top:72px] [left:50%] [transform:translateX(-50%)] [background:rgba(231,_76,_60,_0.92)] [backdrop-filter:blur(8px)] [color:#ffffff] [padding:8px_18px] [border-radius:8px] [font-size:0.875rem] [font-weight:500] [z-index:50] [box-shadow:0_6px_16px_rgba(0,_0,_0,_0.3)] [display:flex] [align-items:center] [gap:8px] [animation:slideDown_0.25s_ease]" role="alert">
+        <div
+          className="signal-error-toast [position:absolute] [top:72px] [left:50%] [transform:translateX(-50%)] [background:rgba(231,_76,_60,_0.92)] [backdrop-filter:blur(8px)] [color:#ffffff] [padding:8px_18px] [border-radius:8px] [font-size:0.875rem] [font-weight:500] [z-index:50] [box-shadow:0_6px_16px_rgba(0,_0,_0,_0.3)] [display:flex] [align-items:center] [gap:8px] [animation:slideDown_0.25s_ease]"
+          role="alert"
+        >
           <Icon name="life-ring" size={16} />
           <span>{signalError}</span>
         </div>
@@ -664,7 +670,9 @@ export default function MeetingRoom() {
       {/* Call Ended Modal */}
       {callEnded && (
         <div className="call-ended-overlay [position:absolute] [inset:0] [background:rgba(10,_10,_12,_0.92)] [backdrop-filter:blur(14px)] [display:flex] [flex-direction:column] [align-items:center] [justify-content:center] [gap:20px] [z-index:100] [color:#ffffff]">
-          <h2 className="call-ended-title [font-size:1.6rem] [font-weight:800] [letter-spacing:-0.02em]">Call Ended</h2>
+          <h2 className="call-ended-title [font-size:1.6rem] [font-weight:800] [letter-spacing:-0.02em]">
+            Call Ended
+          </h2>
           <p className="call-ended-desc [font-size:0.9rem] [color:var(--text-muted)]">
             You have disconnected from meeting room {roomId}.
           </p>
@@ -715,7 +723,9 @@ export default function MeetingRoom() {
               <div className="waiting-pulse [width:68px] [height:68px] [border-radius:50%] [background:rgba(var(--accent-rgb),_0.15)] [display:grid] [place-items:center] [color:var(--accent-color)] [animation:waitingPulseAnim_2.2s_infinite_ease-in-out]">
                 <Icon name="video" size={32} />
               </div>
-              <h3 className="waiting-title [font-size:1.25rem] [font-weight:700] [margin:0] [color:#ffffff]">Waiting for Partner to Join</h3>
+              <h3 className="waiting-title [font-size:1.25rem] [font-weight:700] [margin:0] [color:#ffffff]">
+                Waiting for Partner to Join
+              </h3>
               <p className="waiting-desc [font-size:0.875rem] [color:var(--text-muted)] [line-height:1.45] [margin:0]">
                 Share this invite link with another participant to start your
                 encrypted peer-to-peer video call.
@@ -747,9 +757,13 @@ export default function MeetingRoom() {
         </section>
 
         {/* USER (Picture-in-Picture) */}
-        <section className={`user ${showControls ? "" : "hide-ui"} [position:absolute] [width:var(--pip-width)] [max-width:280px] [aspect-ratio:16_/_9] [bottom:20px] [right:24px] [border-radius:var(--radius)] [overflow:hidden] [box-shadow:0_8px_24px_rgba(0,_0,_0,_0.6)] [border:2px_solid_rgba(255,_255,_255,_0.1)] [z-index:10] [transition:opacity_0.3s_ease] [cursor:grab] [display:flex] [justify-content:center] [align-items:center] [background:#1a1a1a] [&:active]:[cursor:grabbing] [&.hide-ui]:[opacity:0.8] max-[768px]:[top:16px] max-[768px]:[right:16px] max-[768px]:[bottom:auto] max-[768px]:[max-width:140px]`}>
+        <section
+          className={`user ${showControls ? "" : "hide-ui"} [position:absolute] [width:var(--pip-width)] [max-width:280px] [aspect-ratio:16_/_9] [bottom:20px] [right:24px] [border-radius:var(--radius)] [overflow:hidden] [box-shadow:0_8px_24px_rgba(0,_0,_0,_0.6)] [border:2px_solid_rgba(255,_255,_255,_0.1)] [z-index:10] [transition:opacity_0.3s_ease] [cursor:grab] [display:flex] [justify-content:center] [align-items:center] [background:#1a1a1a] [&:active]:[cursor:grabbing] [&.hide-ui]:[opacity:0.8] max-[768px]:[top:16px] max-[768px]:[right:16px] max-[768px]:[bottom:auto] max-[768px]:[max-width:140px]`}
+        >
           {isCamOff ? (
-            <div className="avatar-fallback [width:64px] [height:64px] [border-radius:50%] [background:var(--accent-color)] [color:white] [display:flex] [justify-content:center] [align-items:center] [font-size:20px] [font-weight:bold] [letter-spacing:2px] max-[768px]:[width:40px] max-[768px]:[height:40px] max-[768px]:[font-size:14px]">YOU</div>
+            <div className="avatar-fallback [width:64px] [height:64px] [border-radius:50%] [background:var(--accent-color)] [color:white] [display:flex] [justify-content:center] [align-items:center] [font-size:20px] [font-weight:bold] [letter-spacing:2px] max-[768px]:[width:40px] max-[768px]:[height:40px] max-[768px]:[font-size:14px]">
+              YOU
+            </div>
           ) : (
             <video
               ref={localVideoRef}
@@ -763,10 +777,18 @@ export default function MeetingRoom() {
           <div className="name-tag [position:absolute] [bottom:8px] [left:8px] [background:rgba(0,_0,_0,_0.7)] [backdrop-filter:blur(4px)] [padding:4px_10px] [border-radius:6px] [font-size:12px] [display:flex] [align-items:center] [gap:6px] [z-index:5] max-[768px]:[font-size:11px] max-[768px]:[padding:3px_8px]">
             <span>You ({displayName})</span>
             {isMuted && (
-              <Icon name="mic-off" size={14} className="status-icon [color:var(--danger-color)]" />
+              <Icon
+                name="mic-off"
+                size={14}
+                className="status-icon [color:var(--danger-color)]"
+              />
             )}
             {isSharing && (
-              <Icon name="desktop" size={14} className="status-icon [color:var(--danger-color)]" />
+              <Icon
+                name="desktop"
+                size={14}
+                className="status-icon [color:var(--danger-color)]"
+              />
             )}
           </div>
         </section>
